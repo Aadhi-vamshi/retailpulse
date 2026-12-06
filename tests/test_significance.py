@@ -9,6 +9,7 @@ import pytest
 from retailpulse.significance import (
     benjamini_hochberg,
     bootstrap_ci_diff,
+    bootstrap_ci_paired_diff,
     permutation_test_mean_diff,
     summarize_ratio_test,
     two_proportion_z_test,
@@ -43,6 +44,22 @@ def test_bootstrap_ignores_non_finite_values():
         np.array([1.0, np.nan, 2.0]), np.array([1.0, 2.0]), n_boot=200
     )
     assert np.isfinite(result["difference"])
+
+
+def test_paired_bootstrap_detects_consistent_matched_shift():
+    before = np.arange(1, 31, dtype="float64")
+    after = before + 2.0
+    result = bootstrap_ci_paired_diff(after, before, n_boot=500, seed=7)
+    assert result["difference"] == pytest.approx(2.0)
+    assert result["ci_low"] == pytest.approx(2.0)
+    assert result["ci_high"] == pytest.approx(2.0)
+    assert result["significant"] is True
+    assert result["n_pairs"] == 30
+
+
+def test_paired_bootstrap_rejects_unmatched_lengths():
+    with pytest.raises(ValueError, match="equal length"):
+        bootstrap_ci_paired_diff(np.array([1.0, 2.0]), np.array([1.0]))
 
 
 def test_permutation_test_finds_clear_difference():
