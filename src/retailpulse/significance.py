@@ -97,6 +97,47 @@ def bootstrap_ci_diff(
     }
 
 
+def bootstrap_ci_paired_diff(
+    after_values: np.ndarray | pd.Series,
+    before_values: np.ndarray | pd.Series,
+    *,
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> dict[str, float | bool | int]:
+    """Paired percentile bootstrap CI for matched observations (after - before).
+
+    Pairing preserves shared weekday/seasonal effects when each after observation
+    is matched to its own expected baseline observation.
+    """
+    after = np.asarray(after_values, dtype="float64")
+    before = np.asarray(before_values, dtype="float64")
+    if after.shape != before.shape:
+        raise ValueError("Paired bootstrap requires arrays of equal length.")
+    valid = np.isfinite(after) & np.isfinite(before)
+    differences = after[valid] - before[valid]
+    if differences.size == 0:
+        return {
+            "difference": float("nan"),
+            "ci_low": float("nan"),
+            "ci_high": float("nan"),
+            "significant": False,
+            "n_pairs": 0,
+        }
+    rng = np.random.default_rng(seed)
+    samples = np.empty(n_boot, dtype="float64")
+    for index in range(n_boot):
+        samples[index] = rng.choice(differences, size=differences.size, replace=True).mean()
+    low, high = np.percentile(samples, [100 * alpha / 2, 100 * (1 - alpha / 2)])
+    return {
+        "difference": float(differences.mean()),
+        "ci_low": float(low),
+        "ci_high": float(high),
+        "significant": bool(low > 0 or high < 0),
+        "n_pairs": int(differences.size),
+    }
+
+
 def permutation_test_mean_diff(
     after_values: np.ndarray | pd.Series,
     before_values: np.ndarray | pd.Series,
