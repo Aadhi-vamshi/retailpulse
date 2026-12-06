@@ -84,11 +84,14 @@ primary_review AS (
     SELECT order_id, review_score FROM ranked_review WHERE rn = 1
 ),
 customer_history AS (
+    -- A cancelled or unavailable order must not make a customer look returning.
+    -- Define the first purchase from valid orders only.
     SELECT
         c.customer_unique_id,
-        MIN(o.purchase_date) AS first_purchase_date
+        MIN(o.purchase_date) AS first_valid_purchase_date
     FROM stg_orders o
     JOIN stg_customers c ON o.customer_id = c.customer_id
+    WHERE o.is_valid = 1
     GROUP BY 1
 )
 SELECT
@@ -99,7 +102,8 @@ SELECT
     COALESCE(pc.product_category, 'unknown') AS product_category,
     COALESCE(pp.payment_type, 'not_defined') AS payment_type,
     CASE
-        WHEN ch.first_purchase_date = o.purchase_date THEN 'new'
+        WHEN o.is_valid <> 1 THEN 'not_applicable'
+        WHEN ch.first_valid_purchase_date = o.purchase_date THEN 'new'
         ELSE 'returning'
     END AS customer_type,
     CASE WHEN o.is_valid = 1 THEN COALESCE(ir.items, 0) ELSE 0 END AS items,
