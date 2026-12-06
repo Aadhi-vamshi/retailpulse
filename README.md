@@ -71,7 +71,7 @@ Parquet artifacts + JSON reports ──► Streamlit app (4 pages)
 
 ![KPI tree](docs/kpi_tree.png)
 
-Revenue is modelled as `Orders × Items per Order × Average Item Price`; ratio KPIs are explicit numerator/denominator pairs. Every order is assigned **one primary category, one primary payment type and one primary seller** (largest revenue contribution, deterministic tie-break) so the cube remains additive and reconciles exactly.
+Revenue is modelled as `Valid Orders × Items per Valid Order × Average Item Price`; ratio KPIs are explicit numerator/denominator pairs. Every order is assigned **one primary category, one primary payment type and one primary seller** (largest revenue contribution, deterministic tie-break) so the cube remains additive and reconciles exactly.
 
 ---
 
