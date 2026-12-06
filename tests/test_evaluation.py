@@ -39,10 +39,7 @@ def test_ratio_incident_runs_through_mix_rate_path(incident_fact_frame):
     diagnosis = result["diagnosis"]
     assert diagnosis["shapley"] is None
     assert diagnosis["candidates"]
-    assert diagnosis["significance"]["test"] in {
-        "bootstrap_ci_daily_ratio",
-        "two_proportion_z",
-    }
+    assert diagnosis["significance"]["test"] == "bootstrap_ci_paired_ratio_of_sums"
     assert result["ground_truth"]["causes"][0]["dimension"] == "product_category"
 
 
