@@ -110,6 +110,8 @@ z = (actual − expected) / (1.4826 × MAD)
 
 A day is flagged when `|z| > 3`, with severity bands for critical/high/medium. This deliberately avoids a 7-day rolling mean that would smear weekday seasonality and mask short incidents.
 
+**Why not STL?** STL was evaluated as an alternative. With 604 daily observations, sharp weekday seasonality and a Black-Friday spike, the explicit same-weekday baseline is easier to audit, needs no trend/seasonal tuning, and avoids decomposition leakage at the edges of short incident windows. The robust-z screen is therefore the production detector; STL is not used in the reported results.
+
 ### 2. Additive and mix/rate decomposition
 
 For additive KPIs (revenue, orders), segment contributions sum exactly to the total change. For ratio KPIs, the change is split into:
