@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from retailpulse.ranking import rank_candidates
 
@@ -79,8 +80,6 @@ def test_ratio_ranking_detects_mix_only_change_when_segment_rates_are_stable():
 
 
 def test_ratio_ranking_requires_columns():
-    import pytest
-
     with pytest.raises(ValueError):
         rank_candidates(
             _frame({"A": 1.0}),
