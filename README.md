@@ -360,6 +360,7 @@ The container exposes a `HEALTHCHECK` against `/_stcore/health`. CI builds the i
 | Data quality | pipeline output | **all checks true** |
 | Revenue reconciliation | pipeline output | **difference 4 × 10⁻⁶ BRL** |
 | Docker image | `docker build` + health check | **built, healthy, rendered** (1.28 GB) |
+| CI (lint, tests, Docker) | GitHub Actions | **passing** (run `47611431441`) |
 | Cloud deploy | Streamlit Cloud | **not created (auth required)** |
 
 The test suite covers baseline construction, additive/mix-rate decomposition, Shapley efficiency and empty-dimension handling, significance and BH correction, Simpson detection, incident injection determinism, ranking, drill-down, narrative determinism, benchmark scoring, and the autopsy engine.
@@ -378,6 +379,7 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 - The 68-test suite and Ruff result.
 - Screenshots in `docs/screenshots/` were captured from the running app.
 - Docker image build, container health check, and in-container page render.
+- GitHub Actions CI: both the lint/test job and the Docker build + health smoke-test job passed.
 
 **Simulated (clearly labelled in the app and artifacts)**
 
@@ -387,8 +389,7 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 
 **Not verified in this environment**
 
-- Streamlit Community Cloud deployment (interactive auth unavailable).
-- GitHub Actions execution (the workflow has been pushed; its first run is still queued at the time of writing).
+- Streamlit Community Cloud deployment (interactive OAuth/account access unavailable). The repository is deployment-ready, but no public Cloud URL was created.
 
 No test, download, push, deployment or benchmark result in this README is fabricated. Where a step could not be completed, it is stated as such.
 
