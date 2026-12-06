@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "note": "Simulated incidents injected into the real Olist order fact. They are clearly labelled simulations, not observed business events.",
+  "incidents": [
+    {
+      "incident_id": "payment_outage",
+      "label": "Credit-card payment outage in Sao Paulo",
+      "kpi": "revenue",
+      "window": {
+        "start": "2018-02-01",
+        "end": "2018-02-07"
+      },
+      "mechanism": "demand_removal",
+      "severities": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "description": "40% of credit-card orders shipped to SP are removed for seven days, simulating a payment-provider outage."
+    },
+    {
+      "incident_id": "product_mix_shift",
+      "label": "Low-price promotion in bed_bath_table",
+      "kpi": "average_order_value",
+      "window": {
+        "start": "2018-07-01",
+        "end": "2018-07-10"
+      },
+      "mechanism": "mix_shift",
+      "severities": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "description": "Low-price bed_bath_table orders are duplicated for ten days, increasing the category's share of orders while unit prices stay unchanged. This is a mix experiment, not a price change."
+    },
+    {
+      "incident_id": "logistics_failure",
+      "label": "Logistics failure for SP sellers",
+      "kpi": "cancellation_rate",
+      "window": {
+        "start": "2018-06-01",
+        "end": "2018-06-05"
+      },
+      "mechanism": "service_failure",
+      "severities": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "description": "SP sellers shipping to SP see more cancellations and late deliveries for five days."
+    }
+  ]
+}

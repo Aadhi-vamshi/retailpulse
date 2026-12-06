@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retailpulse"
+version = "1.0.0"
+description = "Enterprise retail intelligence and KPI root-cause analytics platform"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "RetailPulse Analytics" }]
+dependencies = [
+    "duckdb",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scipy",
+    "statsmodels",
+    "streamlit",
+    "plotly",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+reporting = ["matplotlib", "reportlab"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+# C408: Plotly configuration is conventionally written with dict() literals.
+ignore = ["B008", "C408"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+# Streamlit views contain long HTML and Markdown presentation strings that
+# cannot be wrapped without changing rendered output.
+"app/**" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

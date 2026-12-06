@@ -1,0 +1,2078 @@
+{
+  "seed": 42,
+  "generated_at": "2026-12-06T04:53:03.088317+00:00",
+  "ground_truth": {
+    "seed": 42,
+    "note": "Simulated incidents injected into the real Olist order fact. They are clearly labelled simulations, not observed business events.",
+    "incidents": [
+      {
+        "incident_id": "payment_outage",
+        "label": "Credit-card payment outage in Sao Paulo",
+        "kpi": "revenue",
+        "window": {
+          "start": "2018-02-01",
+          "end": "2018-02-07"
+        },
+        "mechanism": "demand_removal",
+        "severities": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "description": "40% of credit-card orders shipped to SP are removed for seven days, simulating a payment-provider outage."
+      },
+      {
+        "incident_id": "product_mix_shift",
+        "label": "Low-price promotion in bed_bath_table",
+        "kpi": "average_order_value",
+        "window": {
+          "start": "2018-07-01",
+          "end": "2018-07-10"
+        },
+        "mechanism": "mix_shift",
+        "severities": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "description": "Low-price bed_bath_table orders are duplicated for ten days, increasing the category's share of orders while unit prices stay unchanged. This is a mix experiment, not a price change."
+      },
+      {
+        "incident_id": "logistics_failure",
+        "label": "Logistics failure for SP sellers",
+        "kpi": "cancellation_rate",
+        "window": {
+          "start": "2018-06-01",
+          "end": "2018-06-05"
+        },
+        "mechanism": "service_failure",
+        "severities": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "description": "SP sellers shipping to SP see more cancellations and late deliveries for five days."
+      }
+    ]
+  },
+  "runs": [
+    {
+      "incident_id": "payment_outage",
+      "label": "Credit-card payment outage in Sao Paulo",
+      "severity": 0.1,
+      "ground_truth": {
+        "incident_id": "payment_outage",
+        "label": "Credit-card payment outage in Sao Paulo",
+        "severity": 0.1,
+        "kpi": "revenue",
+        "window": {
+          "start": "2018-02-01",
+          "end": "2018-02-07"
+        },
+        "mechanism": "demand_removal",
+        "causes": [
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card"
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SP"
+          }
+        ],
+        "expected_direction": "decline",
+        "affected_orders": 49,
+        "description": "40% of credit-card orders shipped to SP are removed for seven days, simulating a payment-provider outage."
+      },
+      "diagnosis": {
+        "kpi": "revenue",
+        "kpi_label": "Revenue (BRL)",
+        "before_window": "weekday baseline 2018-01-04 to 2018-01-31",
+        "after_window": "2018-02-01 to 2018-02-07",
+        "total_before": 220476.5875,
+        "total_after": 200057.73,
+        "change": -20418.857499999984,
+        "pct_change": -0.09261236184544984,
+        "candidates": [
+          {
+            "dimension": "product_category",
+            "segment": "stationery",
+            "contribution": -5971.727499999999,
+            "before": 9068.0775,
+            "after": 3096.35,
+            "weight_before": 0.041129435115191085,
+            "relative_change": -0.658543941645845,
+            "diagnostic_score": 0.1335553012160245
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SP",
+            "contribution": -17370.772500000006,
+            "before": 87815.1925,
+            "after": 70444.42,
+            "weight_before": 0.3982971321161255,
+            "relative_change": -0.19781056108258266,
+            "diagnostic_score": 0.12483980007238729
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "DF",
+            "contribution": 3077.2549999999997,
+            "before": 4076.065,
+            "after": 7153.32,
+            "weight_before": 0.018487518544344307,
+            "relative_change": 0.7549572933699535,
+            "diagnostic_score": 0.10265064825484477
+          },
+          {
+            "dimension": "product_category",
+            "segment": "furniture_decor",
+            "contribution": -4976.4875,
+            "before": 12934.5275,
+            "after": 7958.04,
+            "weight_before": 0.05866621779058514,
+            "relative_change": -0.384744436934399,
+            "diagnostic_score": 0.09318937394589062
+          },
+          {
+            "dimension": "product_category",
+            "segment": "small_appliances",
+            "contribution": -2589.435,
+            "before": 3519.015,
+            "after": 929.58,
+            "weight_before": 0.015960946420217975,
+            "relative_change": -0.7358408531932942,
+            "diagnostic_score": 0.0929636604247096
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": -20213.547500000015,
+            "before": 215563.8275,
+            "after": 195350.28,
+            "weight_before": 0.977717543365007,
+            "relative_change": -0.09377059098656064,
+            "diagnostic_score": 0.0927199859370777
+          },
+          {
+            "dimension": "product_category",
+            "segment": "luggage_accessories",
+            "contribution": -2582.03,
+            "before": 4399.59,
+            "after": 1817.56,
+            "weight_before": 0.0199549079105735,
+            "relative_change": -0.5868796865162436,
+            "diagnostic_score": 0.08290370535303329
+          },
+          {
+            "dimension": "product_category",
+            "segment": "baby",
+            "contribution": -2754.9075000000003,
+            "before": 6427.5775,
+            "after": 3672.67,
+            "weight_before": 0.029153106789626813,
+            "relative_change": -0.4286074341382893,
+            "diagnostic_score": 0.07318163721839202
+          },
+          {
+            "dimension": "product_category",
+            "segment": "cool_stuff",
+            "contribution": -3216.5074999999997,
+            "before": 9148.6075,
+            "after": 5932.1,
+            "weight_before": 0.04149468931706864,
+            "relative_change": -0.3515843804644586,
+            "diagnostic_score": 0.07161860070158489
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": -13649.745000000024,
+            "before": 172492.98500000002,
+            "after": 158843.24,
+            "weight_before": 0.7823641818657957,
+            "relative_change": -0.07913217456350485,
+            "diagnostic_score": 0.06999347893058865
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "boleto",
+            "contribution": -5801.9549999999945,
+            "before": 39854.685,
+            "after": 34052.73,
+            "weight_before": 0.18076606433324807,
+            "relative_change": -0.14557774073487206,
+            "diagnostic_score": 0.06189469489347946
+          },
+          {
+            "dimension": "product_category",
+            "segment": "health_beauty",
+            "contribution": 3631.3325000000004,
+            "before": 16909.2975,
+            "after": 20540.63,
+            "weight_before": 0.07669429979725172,
+            "relative_change": 0.21475359931422344,
+            "diagnostic_score": 0.059473294237193566
+          }
+        ],
+        "shapley": [
+          {
+            "dimension": "product_category",
+            "raw_shapley": 83272.66166666665,
+            "attributed_change": -10922.409165123818,
+            "share_of_change": 0.5349177428327626
+          },
+          {
+            "dimension": "customer_state",
+            "raw_shapley": 54504.75583333335,
+            "attributed_change": -7149.083897904742,
+            "share_of_change": 0.3501216411302517
+          },
+          {
+            "dimension": "payment_type",
+            "raw_shapley": 14521.342500000008,
+            "attributed_change": -1904.6832566346511,
+            "share_of_change": 0.09328059890885926
+          },
+          {
+            "dimension": "customer_type",
+            "raw_shapley": 3375.0100000000057,
+            "attributed_change": -442.68118033677126,
+            "share_of_change": 0.02168001712812637
+          }
+        ],
+        "simpson": null,
+        "significance": {
+          "difference": -2916.9796428571426,
+          "ci_low": -7261.455857142857,
+          "ci_high": 1773.963187499996,
+          "significant": false,
+          "test": "bootstrap_ci_daily_mean",
+          "sample_size_warning": true
+        },
+        "drilldown": {
+          "path": [
+            {
+              "dimension": "customer_type",
+              "segment": "new",
+              "segment_delta": -20213.547500000015,
+              "segment_share": 0.9899450789545905,
+              "depth": 1,
+              "cumulative_share": 0.989945078954589,
+              "orders_before": 2785,
+              "orders_after": 1537
+            }
+          ],
+          "explained_share": 0.989945078954589,
+          "total_change": -20418.857499999984,
+          "stopped_reason": "threshold_reached"
+        },
+        "drill_path": "Customer Type = new (explains 99% of the change)",
+        "narrative": "Revenue (BRL) declined by 9.3% in 2018-02-01 to 2018-02-07 compared with weekday baseline 2018-01-04 to 2018-01-31. The largest contribution came from stationery in Product Category, accounting for 29% of the total change. The finding is not statistically supported at the 95% level and should be treated as noise until more data arrives. Diagnostic path: Customer Type = new (explains 99% of the change)."
+      },
+      "top1": false,
+      "top3": true,
+      "detected": false,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "payment_outage",
+      "label": "Credit-card payment outage in Sao Paulo",
+      "severity": 0.2,
+      "ground_truth": {
+        "incident_id": "payment_outage",
+        "label": "Credit-card payment outage in Sao Paulo",
+        "severity": 0.2,
+        "kpi": "revenue",
+        "window": {
+          "start": "2018-02-01",
+          "end": "2018-02-07"
+        },
+        "mechanism": "demand_removal",
+        "causes": [
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card"
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SP"
+          }
+        ],
+        "expected_direction": "decline",
+        "affected_orders": 98,
+        "description": "40% of credit-card orders shipped to SP are removed for seven days, simulating a payment-provider outage."
+      },
+      "diagnosis": {
+        "kpi": "revenue",
+        "kpi_label": "Revenue (BRL)",
+        "before_window": "weekday baseline 2018-01-04 to 2018-01-31",
+        "after_window": "2018-02-01 to 2018-02-07",
+        "total_before": 220476.5875,
+        "total_after": 196882.37,
+        "change": -23594.2175,
+        "pct_change": -0.10701461668804176,
+        "candidates": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP",
+            "contribution": -20546.132500000007,
+            "before": 87815.1925,
+            "after": 67269.06,
+            "weight_before": 0.3982971321161255,
+            "relative_change": -0.23397013563456012,
+            "diagnostic_score": 0.1476603918196948
+          },
+          {
+            "dimension": "product_category",
+            "segment": "stationery",
+            "contribution": -6438.627499999999,
+            "before": 9068.0775,
+            "after": 2629.4500000000003,
+            "weight_before": 0.041129435115191085,
+            "relative_change": -0.710032253253239,
+            "diagnostic_score": 0.1439973332976561
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": -22940.007500000007,
+            "before": 215563.8275,
+            "after": 192623.82,
+            "weight_before": 0.977717543365007,
+            "relative_change": -0.10641863139120596,
+            "diagnostic_score": 0.1052263177849636
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "DF",
+            "contribution": 3077.2549999999997,
+            "before": 4076.065,
+            "after": 7153.32,
+            "weight_before": 0.018487518544344307,
+            "relative_change": 0.7549572933699535,
+            "diagnostic_score": 0.10265064825484477
+          },
+          {
+            "dimension": "product_category",
+            "segment": "small_appliances",
+            "contribution": -2589.435,
+            "before": 3519.015,
+            "after": 929.58,
+            "weight_before": 0.015960946420217975,
+            "relative_change": -0.7358408531932942,
+            "diagnostic_score": 0.0929636604247096
+          },
+          {
+            "dimension": "product_category",
+            "segment": "furniture_decor",
+            "contribution": -4842.3875,
+            "before": 12934.5275,
+            "after": 8092.14,
+            "weight_before": 0.05866621779058514,
+            "relative_change": -0.3743768374994757,
+            "diagnostic_score": 0.09067822626469099
+          },
+          {
+            "dimension": "product_category",
+            "segment": "cool_stuff",
+            "contribution": -3875.7974999999997,
+            "before": 9148.6075,
+            "after": 5272.81,
+            "weight_before": 0.04149468931706864,
+            "relative_change": -0.42364889957296775,
+            "diagnostic_score": 0.08629832001097494
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": -16825.10500000001,
+            "before": 172492.98500000002,
+            "after": 155667.88,
+            "weight_before": 0.7823641818657957,
+            "relative_change": -0.0975408072392046,
+            "diagnostic_score": 0.08627616357100007
+          },
+          {
+            "dimension": "product_category",
+            "segment": "luggage_accessories",
+            "contribution": -2582.03,
+            "before": 4399.59,
+            "after": 1817.56,
+            "weight_before": 0.0199549079105735,
+            "relative_change": -0.5868796865162436,
+            "diagnostic_score": 0.08290370535303329
+          },
+          {
+            "dimension": "product_category",
+            "segment": "baby",
+            "contribution": -2935.7175,
+            "before": 6427.5775,
+            "after": 3491.86,
+            "weight_before": 0.029153106789626813,
+            "relative_change": -0.456737783402845,
+            "diagnostic_score": 0.07798469206704209
+          },
+          {
+            "dimension": "product_category",
+            "segment": "bed_bath_table",
+            "contribution": -3893.3150000000005,
+            "before": 17925.325,
+            "after": 14032.01,
+            "weight_before": 0.08130262357221944,
+            "relative_change": -0.21719634093105705,
+            "diagnostic_score": 0.06193052827021832
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "boleto",
+            "contribution": -5801.9549999999945,
+            "before": 39854.685,
+            "after": 34052.73,
+            "weight_before": 0.18076606433324807,
+            "relative_change": -0.14557774073487206,
+            "diagnostic_score": 0.06189469489347946
+          }
+        ],
+        "shapley": [
+          {
+            "dimension": "product_category",
+            "raw_shapley": 84029.55666666666,
+            "attributed_change": -12594.947607154469,
+            "share_of_change": 0.5338150166308533
+          },
+          {
+            "dimension": "customer_state",
+            "raw_shapley": 55471.85999999999,
+            "attributed_change": -8314.516916266897,
+            "share_of_change": 0.3523963834048278
+          },
+          {
+            "dimension": "payment_type",
+            "raw_shapley": 14506.714999999997,
+            "attributed_change": -2174.3696221284576,
+            "share_of_change": 0.09215688641203963
+          },
+          {
+            "dimension": "customer_type",
+            "raw_shapley": 3405.1183333333333,
+            "attributed_change": -510.38335445017606,
+            "share_of_change": 0.021631713552279327
+          }
+        ],
+        "simpson": null,
+        "significance": {
+          "difference": -3370.602500000001,
+          "ci_low": -7685.287062500002,
+          "ci_high": 1271.627535714287,
+          "significant": false,
+          "test": "bootstrap_ci_daily_mean",
+          "sample_size_warning": true
+        },
+        "drilldown": {
+          "path": [
+            {
+              "dimension": "customer_type",
+              "segment": "new",
+              "segment_delta": -22940.007500000007,
+              "segment_share": 0.9722724434493328,
+              "depth": 1,
+              "cumulative_share": 0.9722724434493315,
+              "orders_before": 2785,
+              "orders_after": 1490
+            }
+          ],
+          "explained_share": 0.9722724434493315,
+          "total_change": -23594.2175,
+          "stopped_reason": "threshold_reached"
+        },
+        "drill_path": "Customer Type = new (explains 97% of the change)",
+        "narrative": "Revenue (BRL) declined by 10.7% in 2018-02-01 to 2018-02-07 compared with weekday baseline 2018-01-04 to 2018-01-31. The largest contribution came from SP in Customer State, accounting for 87% of the total change. The finding is not statistically supported at the 95% level and should be treated as noise until more data arrives. Diagnostic path: Customer Type = new (explains 97% of the change)."
+      },
+      "top1": true,
+      "top3": true,
+      "detected": false,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "payment_outage",
+      "label": "Credit-card payment outage in Sao Paulo",
+      "severity": 0.4,
+      "ground_truth": {
+        "incident_id": "payment_outage",
+        "label": "Credit-card payment outage in Sao Paulo",
+        "severity": 0.4,
+        "kpi": "revenue",
+        "window": {
+          "start": "2018-02-01",
+          "end": "2018-02-07"
+        },
+        "mechanism": "demand_removal",
+        "causes": [
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card"
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SP"
+          }
+        ],
+        "expected_direction": "decline",
+        "affected_orders": 196,
+        "description": "40% of credit-card orders shipped to SP are removed for seven days, simulating a payment-provider outage."
+      },
+      "diagnosis": {
+        "kpi": "revenue",
+        "kpi_label": "Revenue (BRL)",
+        "before_window": "weekday baseline 2018-01-04 to 2018-01-31",
+        "after_window": "2018-02-01 to 2018-02-07",
+        "total_before": 220476.5875,
+        "total_after": 182410.89,
+        "change": -38065.69749999998,
+        "pct_change": -0.17265188078076535,
+        "candidates": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP",
+            "contribution": -35017.6125,
+            "before": 87815.1925,
+            "after": 52797.58,
+            "weight_before": 0.3982971321161255,
+            "relative_change": -0.39876485495377123,
+            "diagnostic_score": 0.2516636346202985
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": -37076.047500000015,
+            "before": 215563.8275,
+            "after": 178487.78,
+            "weight_before": 0.977717543365007,
+            "relative_change": -0.17199568188220268,
+            "diagnostic_score": 0.17006864345817696
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": -31296.58500000002,
+            "before": 172492.98500000002,
+            "after": 141196.4,
+            "weight_before": 0.7823641818657957,
+            "relative_change": -0.18143685669304185,
+            "diagnostic_score": 0.16048335428953978
+          },
+          {
+            "dimension": "product_category",
+            "segment": "stationery",
+            "contribution": -6222.5175,
+            "before": 9068.0775,
+            "after": 2845.56,
+            "weight_before": 0.041129435115191085,
+            "relative_change": -0.6862002998981869,
+            "diagnostic_score": 0.13916411943352805
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "DF",
+            "contribution": 3077.2549999999997,
+            "before": 4076.065,
+            "after": 7153.32,
+            "weight_before": 0.018487518544344307,
+            "relative_change": 0.7549572933699535,
+            "diagnostic_score": 0.10265064825484477
+          },
+          {
+            "dimension": "product_category",
+            "segment": "furniture_decor",
+            "contribution": -5173.7975,
+            "before": 12934.5275,
+            "after": 7760.7300000000005,
+            "weight_before": 0.05866621779058514,
+            "relative_change": -0.39999895628193605,
+            "diagnostic_score": 0.096884187883083
+          },
+          {
+            "dimension": "product_category",
+            "segment": "small_appliances",
+            "contribution": -2589.435,
+            "before": 3519.015,
+            "after": 929.58,
+            "weight_before": 0.015960946420217975,
+            "relative_change": -0.7358408531932942,
+            "diagnostic_score": 0.0929636604247096
+          },
+          {
+            "dimension": "product_category",
+            "segment": "cool_stuff",
+            "contribution": -3911.4875,
+            "before": 9148.6075,
+            "after": 5237.12,
+            "weight_before": 0.04149468931706864,
+            "relative_change": -0.42755003971915945,
+            "diagnostic_score": 0.08709299182785696
+          },
+          {
+            "dimension": "product_category",
+            "segment": "luggage_accessories",
+            "contribution": -2582.03,
+            "before": 4399.59,
+            "after": 1817.56,
+            "weight_before": 0.0199549079105735,
+            "relative_change": -0.5868796865162436,
+            "diagnostic_score": 0.08290370535303329
+          },
+          {
+            "dimension": "product_category",
+            "segment": "bed_bath_table",
+            "contribution": -5034.945,
+            "before": 17925.325,
+            "after": 12890.380000000001,
+            "weight_before": 0.08130262357221944,
+            "relative_change": -0.2808844470044476,
+            "diagnostic_score": 0.08009030958488957
+          },
+          {
+            "dimension": "product_category",
+            "segment": "baby",
+            "contribution": -2845.7875000000004,
+            "before": 6427.5775,
+            "after": 3581.79,
+            "weight_before": 0.029153106789626813,
+            "relative_change": -0.4427465090852658,
+            "diagnostic_score": 0.075595782590027
+          },
+          {
+            "dimension": "product_category",
+            "segment": "sports_leisure",
+            "contribution": -4904.845000000001,
+            "before": 21540.435,
+            "after": 16635.59,
+            "weight_before": 0.09769942125941151,
+            "relative_change": -0.22770408304196274,
+            "diagnostic_score": 0.0711732526479765
+          }
+        ],
+        "shapley": [
+          {
+            "dimension": "product_category",
+            "raw_shapley": 75009.13500000001,
+            "attributed_change": -19201.552241460446,
+            "share_of_change": 0.5044319033287241
+          },
+          {
+            "dimension": "customer_state",
+            "raw_shapley": 55845.70499999999,
+            "attributed_change": -14295.915051129285,
+            "share_of_change": 0.37555899379301516
+          },
+          {
+            "dimension": "payment_type",
+            "raw_shapley": 14932.032500000008,
+            "attributed_change": -3822.443787945766,
+            "share_of_change": 0.10041701686789709
+          },
+          {
+            "dimension": "customer_type",
+            "raw_shapley": 2913.347500000002,
+            "attributed_change": -745.7864194644854,
+            "share_of_change": 0.019592086010363684
+          }
+        ],
+        "simpson": null,
+        "significance": {
+          "difference": -5437.956785714283,
+          "ci_low": -9712.048071428568,
+          "ci_high": -972.6632410714313,
+          "significant": true,
+          "test": "bootstrap_ci_daily_mean",
+          "sample_size_warning": true
+        },
+        "drilldown": {
+          "path": [
+            {
+              "dimension": "customer_type",
+              "segment": "new",
+              "segment_delta": -37076.047500000015,
+              "segment_share": 0.9740015272280256,
+              "depth": 1,
+              "cumulative_share": 0.9740015272280248,
+              "orders_before": 2785,
+              "orders_after": 1396
+            }
+          ],
+          "explained_share": 0.9740015272280248,
+          "total_change": -38065.69749999998,
+          "stopped_reason": "threshold_reached"
+        },
+        "drill_path": "Customer Type = new (explains 97% of the change)",
+        "narrative": "Revenue (BRL) declined by 17.3% in 2018-02-01 to 2018-02-07 compared with weekday baseline 2018-01-04 to 2018-01-31. The largest contribution came from SP in Customer State, accounting for 92% of the total change. The finding is statistically supported. Diagnostic path: Customer Type = new (explains 97% of the change)."
+      },
+      "top1": true,
+      "top3": true,
+      "detected": true,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "product_mix_shift",
+      "label": "Low-price promotion in bed_bath_table",
+      "severity": 0.1,
+      "ground_truth": {
+        "incident_id": "product_mix_shift",
+        "label": "Low-price promotion in bed_bath_table",
+        "severity": 0.1,
+        "kpi": "average_order_value",
+        "window": {
+          "start": "2018-07-01",
+          "end": "2018-07-10"
+        },
+        "mechanism": "mix_shift",
+        "causes": [
+          {
+            "dimension": "product_category",
+            "segment": "bed_bath_table"
+          }
+        ],
+        "expected_direction": "decline",
+        "affected_orders": 14,
+        "low_price_threshold_brl": 79.9,
+        "description": "Low-price bed_bath_table orders are duplicated for ten days, increasing the category's share of orders while unit prices stay unchanged. This is a mix experiment, not a price change."
+      },
+      "diagnosis": {
+        "kpi": "average_order_value",
+        "kpi_label": "Average Order Value (BRL)",
+        "before_window": "weekday baseline 2018-06-03 to 2018-06-30",
+        "after_window": "2018-07-01 to 2018-07-10",
+        "total_before": 140.10819867706118,
+        "total_after": 133.25136335970785,
+        "change": -6.85683531735333,
+        "pct_change": -0.048939572288398465,
+        "candidates": [
+          {
+            "dimension": "product_category",
+            "segment": "garden_tools",
+            "contribution": 2.2837686574157607,
+            "mix_effect": -0.0352096266711031,
+            "rate_effect": 2.318978284086864,
+            "before": 119.86042452830189,
+            "after": 206.45318181818183,
+            "weight_before": 0.025041341837939997,
+            "relative_change": 0.7224466093012488,
+            "diagnostic_score": 0.11432324825107183
+          },
+          {
+            "dimension": "product_category",
+            "segment": "auto",
+            "contribution": -2.92661633047541,
+            "mix_effect": 0.0826226200342257,
+            "rate_effect": -3.0092389505096353,
+            "before": 174.04644204851752,
+            "after": 108.99144736842106,
+            "weight_before": 0.04382234821639499,
+            "relative_change": -0.3737795149064961,
+            "diagnostic_score": 0.07824621142856038
+          },
+          {
+            "dimension": "product_category",
+            "segment": "perfumery",
+            "contribution": -1.4944541168038845,
+            "mix_effect": -0.09206087513019734,
+            "rate_effect": -1.4023932416736873,
+            "before": 163.587423580786,
+            "after": 102.95236842105264,
+            "weight_before": 0.02704937396645405,
+            "relative_change": -0.37065841513048436,
+            "diagnostic_score": 0.060961054886223026
+          },
+          {
+            "dimension": "product_category",
+            "segment": "fashion_bags_accessories",
+            "contribution": -0.3441037308473636,
+            "mix_effect": 0.1563657635594195,
+            "rate_effect": -0.5004694944067831,
+            "before": 100.65758620689654,
+            "after": 49.265625,
+            "weight_before": 0.013701866288684148,
+            "relative_change": -0.5105622252977832,
+            "diagnostic_score": 0.059763846591237034
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "debit_card",
+            "contribution": -1.8859003815693458,
+            "mix_effect": 0.1876869922091754,
+            "rate_effect": -2.0735873737785213,
+            "before": 162.60688976377952,
+            "after": 108.52904761904762,
+            "weight_before": 0.030002362390739428,
+            "relative_change": -0.3325679632842819,
+            "diagnostic_score": 0.05760472888516524
+          },
+          {
+            "dimension": "product_category",
+            "segment": "baby",
+            "contribution": -1.7156698326243662,
+            "mix_effect": 0.024302875233575934,
+            "rate_effect": -1.7399727078579421,
+            "before": 159.32289752650175,
+            "after": 109.16894736842106,
+            "weight_before": 0.033427828962910466,
+            "relative_change": -0.31479436375263065,
+            "diagnostic_score": 0.05755473168385302
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SC",
+            "contribution": -1.710828476106771,
+            "mix_effect": 0.035893241372341775,
+            "rate_effect": -1.7467217174791128,
+            "before": 162.52578181818183,
+            "after": 111.27821428571428,
+            "weight_before": 0.032482872667139145,
+            "relative_change": -0.31531961858087465,
+            "diagnostic_score": 0.05683007214853006
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": -7.347220631176132,
+            "mix_effect": 0.0018162429194500493,
+            "rate_effect": -7.349036874095582,
+            "before": 140.4307759148207,
+            "after": 132.86057680250784,
+            "weight_before": 0.9651547365934325,
+            "relative_change": -0.053906980595938854,
+            "diagnostic_score": 0.05295945171755136
+          },
+          {
+            "dimension": "product_category",
+            "segment": "health_beauty",
+            "contribution": -2.613422159383036,
+            "mix_effect": -0.00687706952252781,
+            "rate_effect": -2.606545089860508,
+            "before": 137.15169898430287,
+            "after": 117.13976635514018,
+            "weight_before": 0.12792345854004253,
+            "relative_change": -0.1459109349527859,
+            "diagnostic_score": 0.05218707265608554
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": -6.268881575499837,
+            "mix_effect": -0.02331597426149872,
+            "rate_effect": -6.245565601238338,
+            "before": 145.947850829586,
+            "after": 137.70571084337348,
+            "weight_before": 0.7617528939286557,
+            "relative_change": -0.05647318504084272,
+            "diagnostic_score": 0.049288924143834144
+          },
+          {
+            "dimension": "product_category",
+            "segment": "cool_stuff",
+            "contribution": -1.3721426231227603,
+            "mix_effect": 0.3975507283505128,
+            "rate_effect": -1.7696933514732731,
+            "before": 208.1018382352941,
+            "after": 127.33500000000001,
+            "weight_before": 0.01606425702811245,
+            "relative_change": -0.38811208454570983,
+            "diagnostic_score": 0.049191207979644554
+          },
+          {
+            "dimension": "product_category",
+            "segment": "telephony",
+            "contribution": -0.7707300714007888,
+            "mix_effect": 0.11823562172326277,
+            "rate_effect": -0.8889656931240515,
+            "before": 118.79827464788733,
+            "after": 87.04673913043479,
+            "weight_before": 0.03354594849988188,
+            "relative_change": -0.2672726991327327,
+            "diagnostic_score": 0.048952473105184746
+          }
+        ],
+        "shapley": null,
+        "simpson": {
+          "is_paradox": false,
+          "aggregate_before": 140.10819867706118,
+          "aggregate_after": 133.25136335970785,
+          "aggregate_change": -6.85683531735333,
+          "relevant_segments": 8,
+          "opposite_segments": 2,
+          "opposite_weight_share": 0.0854054054054054,
+          "warning": "Aggregate and weighted segment directions agree."
+        },
+        "significance": {
+          "difference": -7.233811622745208,
+          "ci_low": -19.677970054804135,
+          "ci_high": 4.727032267126313,
+          "significant": false,
+          "test": "bootstrap_ci_daily_ratio",
+          "sample_size_warning": true
+        },
+        "drilldown": {
+          "path": [],
+          "explained_share": 0.0,
+          "stopped_reason": "ratio_kpi"
+        },
+        "drill_path": "No diagnostic path could be built.",
+        "narrative": "Average Order Value (BRL) declined by 4.9% in 2018-07-01 to 2018-07-10 compared with weekday baseline 2018-06-03 to 2018-06-30. The largest contribution came from garden_tools in Product Category, accounting for 33% of the total change. The finding is not statistically supported at the 95% level and should be treated as noise until more data arrives."
+      },
+      "top1": false,
+      "top3": false,
+      "detected": false,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "product_mix_shift",
+      "label": "Low-price promotion in bed_bath_table",
+      "severity": 0.2,
+      "ground_truth": {
+        "incident_id": "product_mix_shift",
+        "label": "Low-price promotion in bed_bath_table",
+        "severity": 0.2,
+        "kpi": "average_order_value",
+        "window": {
+          "start": "2018-07-01",
+          "end": "2018-07-10"
+        },
+        "mechanism": "mix_shift",
+        "causes": [
+          {
+            "dimension": "product_category",
+            "segment": "bed_bath_table"
+          }
+        ],
+        "expected_direction": "decline",
+        "affected_orders": 28,
+        "low_price_threshold_brl": 79.9,
+        "description": "Low-price bed_bath_table orders are duplicated for ten days, increasing the category's share of orders while unit prices stay unchanged. This is a mix experiment, not a price change."
+      },
+      "diagnosis": {
+        "kpi": "average_order_value",
+        "kpi_label": "Average Order Value (BRL)",
+        "before_window": "weekday baseline 2018-06-03 to 2018-06-30",
+        "after_window": "2018-07-01 to 2018-07-10",
+        "total_before": 140.10819867706118,
+        "total_after": 132.67978273989138,
+        "change": -7.428415937169802,
+        "pct_change": -0.05301913811833196,
+        "candidates": [
+          {
+            "dimension": "product_category",
+            "segment": "garden_tools",
+            "contribution": 2.2687569971085852,
+            "mix_effect": -0.030628229659500045,
+            "rate_effect": 2.299385226768085,
+            "before": 119.86042452830189,
+            "after": 206.45318181818183,
+            "weight_before": 0.025041341837939997,
+            "relative_change": 0.7224466093012488,
+            "diagnostic_score": 0.11432324825107183
+          },
+          {
+            "dimension": "product_category",
+            "segment": "auto",
+            "contribution": -2.9144551479996212,
+            "mix_effect": 0.06935872990462205,
+            "rate_effect": -2.983813877904243,
+            "before": 174.04644204851752,
+            "after": 108.99144736842106,
+            "weight_before": 0.04382234821639499,
+            "relative_change": -0.3737795149064961,
+            "diagnostic_score": 0.07824621142856038
+          },
+          {
+            "dimension": "product_category",
+            "segment": "perfumery",
+            "contribution": -1.4871934161719185,
+            "mix_effect": -0.09664900092154552,
+            "rate_effect": -1.390544415250373,
+            "before": 163.587423580786,
+            "after": 102.95236842105264,
+            "weight_before": 0.02704937396645405,
+            "relative_change": -0.37065841513048436,
+            "diagnostic_score": 0.060961054886223026
+          },
+          {
+            "dimension": "product_category",
+            "segment": "fashion_bags_accessories",
+            "contribution": -0.3366293129409764,
+            "mix_effect": 0.15961171259332935,
+            "rate_effect": -0.49624102553430577,
+            "before": 100.65758620689654,
+            "after": 49.265625,
+            "weight_before": 0.013701866288684148,
+            "relative_change": -0.5105622252977832,
+            "diagnostic_score": 0.059763846591237034
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SC",
+            "contribution": -1.7446855823186354,
+            "mix_effect": 0.04296653816197101,
+            "rate_effect": -1.7876521204806064,
+            "before": 162.52578181818183,
+            "after": 110.55842105263157,
+            "weight_before": 0.032482872667139145,
+            "relative_change": -0.31974841273913285,
+            "diagnostic_score": 0.05762827396254198
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "debit_card",
+            "contribution": -1.875669596430084,
+            "mix_effect": 0.18039802886750797,
+            "rate_effect": -2.056067625297592,
+            "before": 162.60688976377952,
+            "after": 108.52904761904762,
+            "weight_before": 0.030002362390739428,
+            "relative_change": -0.3325679632842819,
+            "diagnostic_score": 0.05760472888516524
+          },
+          {
+            "dimension": "product_category",
+            "segment": "baby",
+            "contribution": -1.7066009742521515,
+            "mix_effect": 0.018670696846580823,
+            "rate_effect": -1.7252716710987324,
+            "before": 159.32289752650175,
+            "after": 109.16894736842106,
+            "weight_before": 0.033427828962910466,
+            "relative_change": -0.31479436375263065,
+            "diagnostic_score": 0.05755473168385302
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": -7.917288470601344,
+            "mix_effect": 0.0018958667230646715,
+            "rate_effect": -7.919184337324409,
+            "before": 140.4307759148207,
+            "after": 132.27534493474207,
+            "weight_before": 0.9651547365934325,
+            "relative_change": -0.058074385240350614,
+            "diagnostic_score": 0.05705360543592621
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": -6.719251551579965,
+            "mix_effect": -0.021936740499688853,
+            "rate_effect": -6.697314811080276,
+            "before": 145.947850829586,
+            "after": 137.112300955414,
+            "weight_before": 0.7617528939286557,
+            "relative_change": -0.06053908861247088,
+            "diagnostic_score": 0.05283758201700329
+          },
+          {
+            "dimension": "product_category",
+            "segment": "health_beauty",
+            "contribution": -2.588145883249333,
+            "mix_effect": -0.0036235038644117177,
+            "rate_effect": -2.5845223793849215,
+            "before": 137.15169898430287,
+            "after": 117.13976635514018,
+            "weight_before": 0.12792345854004253,
+            "relative_change": -0.1459109349527859,
+            "diagnostic_score": 0.05218707265608554
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "RJ",
+            "contribution": -2.2700850710623235,
+            "mix_effect": -0.05909613482522857,
+            "rate_effect": -2.210988936237095,
+            "before": 145.15658189216686,
+            "after": 123.97965317919075,
+            "weight_before": 0.11611150484290102,
+            "relative_change": -0.14589024098616424,
+            "diagnostic_score": 0.04971230134509487
+          },
+          {
+            "dimension": "product_category",
+            "segment": "cool_stuff",
+            "contribution": -1.3697779553534457,
+            "mix_effect": 0.38496324951715655,
+            "rate_effect": -1.7547412048706021,
+            "before": 208.1018382352941,
+            "after": 127.33500000000001,
+            "weight_before": 0.01606425702811245,
+            "relative_change": -0.38811208454570983,
+            "diagnostic_score": 0.049191207979644554
+          }
+        ],
+        "shapley": null,
+        "simpson": {
+          "is_paradox": false,
+          "aggregate_before": 140.10819867706118,
+          "aggregate_after": 132.67978273989138,
+          "aggregate_change": -7.428415937169802,
+          "relevant_segments": 8,
+          "opposite_segments": 2,
+          "opposite_weight_share": 0.0854054054054054,
+          "warning": "Aggregate and weighted segment directions agree."
+        },
+        "significance": {
+          "difference": -7.752559454429303,
+          "ci_low": -20.128973713299494,
+          "ci_high": 4.029351308291166,
+          "significant": false,
+          "test": "bootstrap_ci_daily_ratio",
+          "sample_size_warning": true
+        },
+        "drilldown": {
+          "path": [],
+          "explained_share": 0.0,
+          "stopped_reason": "ratio_kpi"
+        },
+        "drill_path": "No diagnostic path could be built.",
+        "narrative": "Average Order Value (BRL) declined by 5.3% in 2018-07-01 to 2018-07-10 compared with weekday baseline 2018-06-03 to 2018-06-30. The largest contribution came from garden_tools in Product Category, accounting for 31% of the total change. The finding is not statistically supported at the 95% level and should be treated as noise until more data arrives."
+      },
+      "top1": false,
+      "top3": false,
+      "detected": false,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "product_mix_shift",
+      "label": "Low-price promotion in bed_bath_table",
+      "severity": 0.4,
+      "ground_truth": {
+        "incident_id": "product_mix_shift",
+        "label": "Low-price promotion in bed_bath_table",
+        "severity": 0.4,
+        "kpi": "average_order_value",
+        "window": {
+          "start": "2018-07-01",
+          "end": "2018-07-10"
+        },
+        "mechanism": "mix_shift",
+        "causes": [
+          {
+            "dimension": "product_category",
+            "segment": "bed_bath_table"
+          }
+        ],
+        "expected_direction": "decline",
+        "affected_orders": 56,
+        "low_price_threshold_brl": 79.9,
+        "description": "Low-price bed_bath_table orders are duplicated for ten days, increasing the category's share of orders while unit prices stay unchanged. This is a mix experiment, not a price change."
+      },
+      "diagnosis": {
+        "kpi": "average_order_value",
+        "kpi_label": "Average Order Value (BRL)",
+        "before_window": "weekday baseline 2018-06-03 to 2018-06-30",
+        "after_window": "2018-07-01 to 2018-07-10",
+        "total_before": 140.10819867706118,
+        "total_after": 131.58349554896142,
+        "change": -8.524703128099759,
+        "pct_change": -0.06084371370549525,
+        "candidates": [
+          {
+            "dimension": "product_category",
+            "segment": "garden_tools",
+            "contribution": 2.2394820322602893,
+            "mix_effect": -0.021693825754379854,
+            "rate_effect": 2.2611758580146692,
+            "before": 119.86042452830189,
+            "after": 206.45318181818183,
+            "weight_before": 0.025041341837939997,
+            "relative_change": 0.7224466093012488,
+            "diagnostic_score": 0.11432324825107183
+          },
+          {
+            "dimension": "product_category",
+            "segment": "auto",
+            "contribution": -2.890739037842089,
+            "mix_effect": 0.04349217621567389,
+            "rate_effect": -2.9342312140577627,
+            "before": 174.04644204851752,
+            "after": 108.99144736842106,
+            "weight_before": 0.04382234821639499,
+            "relative_change": -0.3737795149064961,
+            "diagnostic_score": 0.07824621142856038
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": -8.92331608068864,
+            "mix_effect": 0.0016682639593605297,
+            "rate_effect": -8.924984344648,
+            "before": 140.4307759148207,
+            "after": 131.23285626911314,
+            "weight_before": 0.9651547365934325,
+            "relative_change": -0.06549789094155996,
+            "diagnostic_score": 0.06434662736763094
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": -7.8708897340313095,
+            "mix_effect": -0.008850023230322815,
+            "rate_effect": -7.862039710800986,
+            "before": 145.947850829586,
+            "after": 135.60629195940672,
+            "weight_before": 0.7617528939286557,
+            "relative_change": -0.07085790445968583,
+            "diagnostic_score": 0.06184368519995176
+          },
+          {
+            "dimension": "product_category",
+            "segment": "perfumery",
+            "contribution": -1.4730339726842983,
+            "mix_effect": -0.10559652694550405,
+            "rate_effect": -1.367437445738794,
+            "before": 163.587423580786,
+            "after": 102.95236842105264,
+            "weight_before": 0.02704937396645405,
+            "relative_change": -0.37065841513048436,
+            "diagnostic_score": 0.060961054886223026
+          },
+          {
+            "dimension": "product_category",
+            "segment": "fashion_bags_accessories",
+            "contribution": -0.3220530890594403,
+            "mix_effect": 0.1659417948042657,
+            "rate_effect": -0.487994883863706,
+            "before": 100.65758620689654,
+            "after": 49.265625,
+            "weight_before": 0.013701866288684148,
+            "relative_change": -0.5105622252977832,
+            "diagnostic_score": 0.059763846591237034
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SC",
+            "contribution": -1.8233232387056888,
+            "mix_effect": 0.05676051635231002,
+            "rate_effect": -1.8800837550579987,
+            "before": 162.52578181818183,
+            "after": 108.83186440677966,
+            "weight_before": 0.032482872667139145,
+            "relative_change": -0.3303716912524669,
+            "diagnostic_score": 0.059542908031566325
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "debit_card",
+            "contribution": -1.9068327054564618,
+            "mix_effect": 0.1795358078265581,
+            "rate_effect": -2.08636851328302,
+            "before": 162.60688976377952,
+            "after": 107.67671875,
+            "weight_before": 0.030002362390739428,
+            "relative_change": -0.33780961614589067,
+            "diagnostic_score": 0.05851264553781353
+          },
+          {
+            "dimension": "product_category",
+            "segment": "baby",
+            "contribution": -1.688915354898384,
+            "mix_effect": 0.007687113357164496,
+            "rate_effect": -1.6966024682555485,
+            "before": 159.32289752650175,
+            "after": 109.16894736842106,
+            "weight_before": 0.033427828962910466,
+            "relative_change": -0.31479436375263065,
+            "diagnostic_score": 0.05755473168385302
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "RJ",
+            "contribution": -2.3937498333537577,
+            "mix_effect": -0.05886650218380677,
+            "rate_effect": -2.334883331169951,
+            "before": 145.15658189216686,
+            "after": 122.80272727272727,
+            "weight_before": 0.11611150484290102,
+            "relative_change": -0.15399821577533218,
+            "diagnostic_score": 0.052475104965768675
+          },
+          {
+            "dimension": "product_category",
+            "segment": "health_beauty",
+            "contribution": -2.5388533945992755,
+            "mix_effect": 0.002721431893789816,
+            "rate_effect": -2.5415748264930653,
+            "before": 137.15169898430287,
+            "after": 117.13976635514018,
+            "weight_before": 0.12792345854004253,
+            "relative_change": -0.1459109349527859,
+            "diagnostic_score": 0.05218707265608554
+          },
+          {
+            "dimension": "product_category",
+            "segment": "cool_stuff",
+            "contribution": -1.3651665023623665,
+            "mix_effect": 0.36041579821365005,
+            "rate_effect": -1.7255823005760165,
+            "before": 208.1018382352941,
+            "after": 127.33500000000001,
+            "weight_before": 0.01606425702811245,
+            "relative_change": -0.38811208454570983,
+            "diagnostic_score": 0.049191207979644554
+          }
+        ],
+        "shapley": null,
+        "simpson": {
+          "is_paradox": false,
+          "aggregate_before": 140.10819867706118,
+          "aggregate_after": 131.5834955489614,
+          "aggregate_change": -8.524703128099787,
+          "relevant_segments": 8,
+          "opposite_segments": 1,
+          "opposite_weight_share": 0.05756756756756756,
+          "warning": "Aggregate and weighted segment directions agree."
+        },
+        "significance": {
+          "difference": -8.7060475746988,
+          "ci_low": -21.152686037896384,
+          "ci_high": 3.170478346989307,
+          "significant": false,
+          "test": "bootstrap_ci_daily_ratio",
+          "sample_size_warning": true
+        },
+        "drilldown": {
+          "path": [],
+          "explained_share": 0.0,
+          "stopped_reason": "ratio_kpi"
+        },
+        "drill_path": "No diagnostic path could be built.",
+        "narrative": "Average Order Value (BRL) declined by 6.1% in 2018-07-01 to 2018-07-10 compared with weekday baseline 2018-06-03 to 2018-06-30. The largest contribution came from garden_tools in Product Category, accounting for 26% of the total change. The finding is not statistically supported at the 95% level and should be treated as noise until more data arrives."
+      },
+      "top1": false,
+      "top3": false,
+      "detected": false,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "logistics_failure",
+      "label": "Logistics failure for SP sellers",
+      "severity": 0.1,
+      "ground_truth": {
+        "incident_id": "logistics_failure",
+        "label": "Logistics failure for SP sellers",
+        "severity": 0.1,
+        "kpi": "cancellation_rate",
+        "window": {
+          "start": "2018-06-01",
+          "end": "2018-06-05"
+        },
+        "mechanism": "service_failure",
+        "causes": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP"
+          }
+        ],
+        "expected_direction": "increase",
+        "affected_orders": 57,
+        "cancelled_orders": 6,
+        "late_orders": 6,
+        "seller_group": "top_10_sellers_shipping_to_SP",
+        "description": "SP sellers shipping to SP see more cancellations and late deliveries for five days."
+      },
+      "diagnosis": {
+        "kpi": "cancellation_rate",
+        "kpi_label": "Cancellation Rate",
+        "before_window": "weekday baseline 2018-05-04 to 2018-05-31",
+        "after_window": "2018-06-01 to 2018-06-05",
+        "total_before": 0.004429937048262999,
+        "total_after": 0.009544008483563097,
+        "change": 0.0051140714353000985,
+        "pct_change": 1.1544343361053748,
+        "candidates": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP",
+            "contribution": 0.005714589866757139,
+            "mix_effect": -1.0022327151971617e-05,
+            "rate_effect": 0.005724612193909111,
+            "before": 0.005967180507210343,
+            "after": 0.01834862385321101,
+            "weight_before": 0.46887386337141523,
+            "relative_change": 2.074923547400612,
+            "diagnostic_score": 1.4207907190092115
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": 0.005113700131397475,
+            "mix_effect": 1.3921650920774393e-08,
+            "rate_effect": 0.005113686209746554,
+            "before": 0.004596032897919691,
+            "after": 0.009900990099009901,
+            "weight_before": 0.9638610398694334,
+            "relative_change": 1.154247003647733,
+            "diagnostic_score": 1.1331984422587145
+          },
+          {
+            "dimension": "product_category",
+            "segment": "sports_leisure",
+            "contribution": 0.0008452568761199166,
+            "mix_effect": 2.545522902896262e-06,
+            "rate_effect": 0.0008427113532170203,
+            "before": 0.0038022813688212928,
+            "after": 0.018518518518518517,
+            "weight_before": 0.0613196549312194,
+            "relative_change": 3.8703703703703702,
+            "diagnostic_score": 0.958412297167382
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": 0.0037497879667219374,
+            "mix_effect": -4.081746662103998e-06,
+            "rate_effect": 0.0037538697133840415,
+            "before": 0.004746366063482646,
+            "after": 0.009602194787379973,
+            "weight_before": 0.7859640941944509,
+            "relative_change": 1.023062414266118,
+            "diagnostic_score": 0.9069920550293514
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "boleto",
+            "contribution": 0.000580200827175823,
+            "mix_effect": -5.941159320004615e-06,
+            "rate_effect": 0.0005861419864958276,
+            "before": 0.0025412960609911056,
+            "after": 0.005681818181818182,
+            "weight_before": 0.18349265563068315,
+            "relative_change": 1.2357954545454546,
+            "diagnostic_score": 0.5293658688981993
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "RJ",
+            "contribution": -0.0002476650065669949,
+            "mix_effect": -8.075184342642989e-06,
+            "rate_effect": -0.00023958982222435188,
+            "before": 0.0019646365422396855,
+            "after": 0.0,
+            "weight_before": 0.11867568197715085,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.3444933700046357
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "MG",
+            "contribution": -0.000918077232701688,
+            "mix_effect": -1.2927195208953699e-05,
+            "rate_effect": -0.0009051500374927343,
+            "before": 0.008368200836820083,
+            "after": 0.0,
+            "weight_before": 0.11144788995103753,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.3338381193797939
+          },
+          {
+            "dimension": "product_category",
+            "segment": "health_beauty",
+            "contribution": -0.001221932896532187,
+            "mix_effect": 0.00010035085770632152,
+            "rate_effect": -0.0013222837542385085,
+            "before": 0.012345679012345678,
+            "after": 0.0,
+            "weight_before": 0.09442760550244812,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.30729075075968054
+          },
+          {
+            "dimension": "product_category",
+            "segment": "furniture_decor",
+            "contribution": -0.00017000991691502857,
+            "mix_effect": 1.2954251979569114e-05,
+            "rate_effect": -0.0001829641688945977,
+            "before": 0.0035211267605633804,
+            "after": 0.0,
+            "weight_before": 0.06621590114245746,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.2573245055226133
+          },
+          {
+            "dimension": "product_category",
+            "segment": "computers_accessories",
+            "contribution": -0.00020466056665944821,
+            "mix_effect": 3.269901392035374e-06,
+            "rate_effect": -0.00020793046805148358,
+            "before": 0.00392156862745098,
+            "after": 0.0,
+            "weight_before": 0.05945441827931919,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.24383276703371756
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SC",
+            "contribution": -0.00019773394164415838,
+            "mix_effect": -1.8604653288995136e-05,
+            "rate_effect": -0.00017912928835516325,
+            "before": 0.006756756756756757,
+            "after": 0.0,
+            "weight_before": 0.03450687806015388,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.1857602704028875
+          },
+          {
+            "dimension": "product_category",
+            "segment": "electronics",
+            "contribution": -0.00042149311051606846,
+            "mix_effect": -9.189521994256812e-05,
+            "rate_effect": -0.00032959789057350036,
+            "before": 0.013513513513513514,
+            "after": 0.0,
+            "weight_before": 0.03450687806015388,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.1857602704028875
+          }
+        ],
+        "shapley": null,
+        "simpson": {
+          "is_paradox": false,
+          "aggregate_before": 0.004429937048262999,
+          "aggregate_after": 0.009544008483563097,
+          "aggregate_change": 0.0051140714353000985,
+          "relevant_segments": 4,
+          "opposite_segments": 3,
+          "opposite_weight_share": 0.3607755880483154,
+          "warning": "Aggregate and weighted segment directions agree."
+        },
+        "significance": {
+          "p_after": 0.009544008483563097,
+          "p_before": 0.004429937048262999,
+          "difference": 0.0051140714353000985,
+          "z_stat": 1.3915729641111527,
+          "p_value": 0.16405175054200682,
+          "ci_low": -0.0022553525580041546,
+          "ci_high": 0.01248349542860435,
+          "significant": false,
+          "numerator": "cancelled",
+          "denominator": "orders",
+          "successes_after": 9.0,
+          "n_after": 943.0,
+          "successes_before": 4.75,
+          "n_before": 1072.25,
+          "sample_size_warning": false,
+          "test": "two_proportion_z"
+        },
+        "drilldown": {
+          "path": [],
+          "explained_share": 0.0,
+          "stopped_reason": "ratio_kpi"
+        },
+        "drill_path": "No diagnostic path could be built.",
+        "narrative": "Cancellation Rate increased by 115.4% in 2018-06-01 to 2018-06-05 compared with weekday baseline 2018-05-04 to 2018-05-31. The largest contribution came from SP in Customer State, accounting for 112% of the total change. The finding is not statistically supported at the 95% level and should be treated as noise until more data arrives."
+      },
+      "top1": true,
+      "top3": true,
+      "detected": false,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "logistics_failure",
+      "label": "Logistics failure for SP sellers",
+      "severity": 0.2,
+      "ground_truth": {
+        "incident_id": "logistics_failure",
+        "label": "Logistics failure for SP sellers",
+        "severity": 0.2,
+        "kpi": "cancellation_rate",
+        "window": {
+          "start": "2018-06-01",
+          "end": "2018-06-05"
+        },
+        "mechanism": "service_failure",
+        "causes": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP"
+          }
+        ],
+        "expected_direction": "increase",
+        "affected_orders": 57,
+        "cancelled_orders": 11,
+        "late_orders": 11,
+        "seller_group": "top_10_sellers_shipping_to_SP",
+        "description": "SP sellers shipping to SP see more cancellations and late deliveries for five days."
+      },
+      "diagnosis": {
+        "kpi": "cancellation_rate",
+        "kpi_label": "Cancellation Rate",
+        "before_window": "weekday baseline 2018-05-04 to 2018-05-31",
+        "after_window": "2018-06-01 to 2018-06-05",
+        "total_before": 0.004429937048262999,
+        "total_after": 0.014846235418875928,
+        "change": 0.01041629837061293,
+        "pct_change": 2.3513423006083607,
+        "candidates": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP",
+            "contribution": 0.01101681680206997,
+            "mix_effect": -1.0022327151971617e-05,
+            "rate_effect": 0.011026839129221942,
+            "before": 0.005967180507210343,
+            "after": 0.02981651376146789,
+            "weight_before": 0.46887386337141523,
+            "relative_change": 3.9967507645259945,
+            "diagnostic_score": 2.7367496983420803
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": 0.010415927066710306,
+            "mix_effect": 1.3921650920774393e-08,
+            "rate_effect": 0.010415913145059385,
+            "before": 0.004596032897919691,
+            "after": 0.015401540154015401,
+            "weight_before": 0.9638610398694334,
+            "relative_change": 2.35105089456314,
+            "diagnostic_score": 2.3081777149694056
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": 0.00905201490203477,
+            "mix_effect": -4.081746662103998e-06,
+            "rate_effect": 0.009056096648696874,
+            "before": 0.004746366063482646,
+            "after": 0.01646090534979424,
+            "weight_before": 0.7859640941944509,
+            "relative_change": 2.468106995884774,
+            "diagnostic_score": 2.1880907802048917
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "voucher",
+            "contribution": 0.0008480838241218874,
+            "mix_effect": -2.522414169434366e-05,
+            "rate_effect": 0.0008733079658162311,
+            "before": 0.00980392156862745,
+            "after": 0.05555555555555555,
+            "weight_before": 0.023781767311727674,
+            "relative_change": 4.666666666666666,
+            "diagnostic_score": 0.7196624512072481
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "boleto",
+            "contribution": -0.0004802445598867433,
+            "mix_effect": -5.941159320004615e-06,
+            "rate_effect": -0.0004743034005667387,
+            "before": 0.0025412960609911056,
+            "after": 0.0,
+            "weight_before": 0.18349265563068315,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.4283604272463589
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "RJ",
+            "contribution": -0.0002476650065669949,
+            "mix_effect": -8.075184342642989e-06,
+            "rate_effect": -0.00023958982222435188,
+            "before": 0.0019646365422396855,
+            "after": 0.0,
+            "weight_before": 0.11867568197715085,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.3444933700046357
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "MG",
+            "contribution": -0.000918077232701688,
+            "mix_effect": -1.2927195208953699e-05,
+            "rate_effect": -0.0009051500374927343,
+            "before": 0.008368200836820083,
+            "after": 0.0,
+            "weight_before": 0.11144788995103753,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.3338381193797939
+          },
+          {
+            "dimension": "product_category",
+            "segment": "furniture_decor",
+            "contribution": -0.00017000991691502857,
+            "mix_effect": 1.2954251979569114e-05,
+            "rate_effect": -0.0001829641688945977,
+            "before": 0.0035211267605633804,
+            "after": 0.0,
+            "weight_before": 0.06621590114245746,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.2573245055226133
+          },
+          {
+            "dimension": "product_category",
+            "segment": "sports_leisure",
+            "contribution": -0.00021518851094264968,
+            "mix_effect": 2.545522902896262e-06,
+            "rate_effect": -0.00021773403384554594,
+            "before": 0.0038022813688212928,
+            "after": 0.0,
+            "weight_before": 0.0613196549312194,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.24762805764133314
+          },
+          {
+            "dimension": "product_category",
+            "segment": "computers_accessories",
+            "contribution": -0.00020466056665944821,
+            "mix_effect": 3.269901392035374e-06,
+            "rate_effect": -0.00020793046805148358,
+            "before": 0.00392156862745098,
+            "after": 0.0,
+            "weight_before": 0.05945441827931919,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.24383276703371756
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SC",
+            "contribution": -0.00019773394164415838,
+            "mix_effect": -1.8604653288995136e-05,
+            "rate_effect": -0.00017912928835516325,
+            "before": 0.006756756756756757,
+            "after": 0.0,
+            "weight_before": 0.03450687806015388,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.1857602704028875
+          },
+          {
+            "dimension": "product_category",
+            "segment": "electronics",
+            "contribution": -0.00042149311051606846,
+            "mix_effect": -9.189521994256812e-05,
+            "rate_effect": -0.00032959789057350036,
+            "before": 0.013513513513513514,
+            "after": 0.0,
+            "weight_before": 0.03450687806015388,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.1857602704028875
+          }
+        ],
+        "shapley": null,
+        "simpson": {
+          "is_paradox": false,
+          "aggregate_before": 0.004429937048262999,
+          "aggregate_after": 0.014846235418875928,
+          "aggregate_change": 0.01041629837061293,
+          "relevant_segments": 4,
+          "opposite_segments": 3,
+          "opposite_weight_share": 0.3607755880483154,
+          "warning": "Aggregate and weighted segment directions agree."
+        },
+        "significance": {
+          "p_after": 0.014846235418875928,
+          "p_before": 0.004429937048262999,
+          "difference": 0.01041629837061293,
+          "z_stat": 2.4302248480248214,
+          "p_value": 0.015089458480149493,
+          "ci_low": 0.0017340723084167016,
+          "ci_high": 0.01909852443280916,
+          "significant": true,
+          "numerator": "cancelled",
+          "denominator": "orders",
+          "successes_after": 14.0,
+          "n_after": 943.0,
+          "successes_before": 4.75,
+          "n_before": 1072.25,
+          "sample_size_warning": false,
+          "test": "two_proportion_z"
+        },
+        "drilldown": {
+          "path": [],
+          "explained_share": 0.0,
+          "stopped_reason": "ratio_kpi"
+        },
+        "drill_path": "No diagnostic path could be built.",
+        "narrative": "Cancellation Rate increased by 235.1% in 2018-06-01 to 2018-06-05 compared with weekday baseline 2018-05-04 to 2018-05-31. The largest contribution came from SP in Customer State, accounting for 106% of the total change. The finding is statistically supported."
+      },
+      "top1": true,
+      "top3": true,
+      "detected": true,
+      "direction_correct": true
+    },
+    {
+      "incident_id": "logistics_failure",
+      "label": "Logistics failure for SP sellers",
+      "severity": 0.4,
+      "ground_truth": {
+        "incident_id": "logistics_failure",
+        "label": "Logistics failure for SP sellers",
+        "severity": 0.4,
+        "kpi": "cancellation_rate",
+        "window": {
+          "start": "2018-06-01",
+          "end": "2018-06-05"
+        },
+        "mechanism": "service_failure",
+        "causes": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP"
+          }
+        ],
+        "expected_direction": "increase",
+        "affected_orders": 57,
+        "cancelled_orders": 23,
+        "late_orders": 23,
+        "seller_group": "top_10_sellers_shipping_to_SP",
+        "description": "SP sellers shipping to SP see more cancellations and late deliveries for five days."
+      },
+      "diagnosis": {
+        "kpi": "cancellation_rate",
+        "kpi_label": "Cancellation Rate",
+        "before_window": "weekday baseline 2018-05-04 to 2018-05-31",
+        "after_window": "2018-06-01 to 2018-06-05",
+        "total_before": 0.004429937048262999,
+        "total_after": 0.027571580063626724,
+        "change": 0.023141643015363724,
+        "pct_change": 5.223921415415527,
+        "candidates": [
+          {
+            "dimension": "customer_state",
+            "segment": "SP",
+            "contribution": 0.023742161446820766,
+            "mix_effect": -1.0022327151971617e-05,
+            "rate_effect": 0.023752183773972736,
+            "before": 0.005967180507210343,
+            "after": 0.05733944954128441,
+            "weight_before": 0.46887386337141523,
+            "relative_change": 8.609136085626911,
+            "diagnostic_score": 5.895051248740963
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "credit_card",
+            "contribution": 0.021777359546785568,
+            "mix_effect": -4.081746662103998e-06,
+            "rate_effect": 0.02178144129344767,
+            "before": 0.004746366063482646,
+            "after": 0.03292181069958848,
+            "weight_before": 0.7859640941944509,
+            "relative_change": 5.936213991769548,
+            "diagnostic_score": 5.262727720626188
+          },
+          {
+            "dimension": "customer_type",
+            "segment": "new",
+            "contribution": 0.023141271711461107,
+            "mix_effect": 1.3921650920774393e-08,
+            "rate_effect": 0.023141257789810184,
+            "before": 0.004596032897919691,
+            "after": 0.028602860286028604,
+            "weight_before": 0.9638610398694334,
+            "relative_change": 5.223380232760118,
+            "diagnostic_score": 5.128127969475066
+          },
+          {
+            "dimension": "payment_type",
+            "segment": "boleto",
+            "contribution": 0.000580200827175823,
+            "mix_effect": -5.941159320004615e-06,
+            "rate_effect": 0.0005861419864958276,
+            "before": 0.0025412960609911056,
+            "after": 0.005681818181818182,
+            "weight_before": 0.18349265563068315,
+            "relative_change": 1.2357954545454546,
+            "diagnostic_score": 0.5293658688981993
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "RJ",
+            "contribution": -0.0002476650065669949,
+            "mix_effect": -8.075184342642989e-06,
+            "rate_effect": -0.00023958982222435188,
+            "before": 0.0019646365422396855,
+            "after": 0.0,
+            "weight_before": 0.11867568197715085,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.3444933700046357
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "MG",
+            "contribution": -0.000918077232701688,
+            "mix_effect": -1.2927195208953699e-05,
+            "rate_effect": -0.0009051500374927343,
+            "before": 0.008368200836820083,
+            "after": 0.0,
+            "weight_before": 0.11144788995103753,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.3338381193797939
+          },
+          {
+            "dimension": "product_category",
+            "segment": "furniture_decor",
+            "contribution": -0.00017000991691502857,
+            "mix_effect": 1.2954251979569114e-05,
+            "rate_effect": -0.0001829641688945977,
+            "before": 0.0035211267605633804,
+            "after": 0.0,
+            "weight_before": 0.06621590114245746,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.2573245055226133
+          },
+          {
+            "dimension": "product_category",
+            "segment": "sports_leisure",
+            "contribution": -0.00021518851094264968,
+            "mix_effect": 2.545522902896262e-06,
+            "rate_effect": -0.00021773403384554594,
+            "before": 0.0038022813688212928,
+            "after": 0.0,
+            "weight_before": 0.0613196549312194,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.24762805764133314
+          },
+          {
+            "dimension": "product_category",
+            "segment": "computers_accessories",
+            "contribution": -0.00020466056665944821,
+            "mix_effect": 3.269901392035374e-06,
+            "rate_effect": -0.00020793046805148358,
+            "before": 0.00392156862745098,
+            "after": 0.0,
+            "weight_before": 0.05945441827931919,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.24383276703371756
+          },
+          {
+            "dimension": "customer_state",
+            "segment": "SC",
+            "contribution": -0.00019773394164415838,
+            "mix_effect": -1.8604653288995136e-05,
+            "rate_effect": -0.00017912928835516325,
+            "before": 0.006756756756756757,
+            "after": 0.0,
+            "weight_before": 0.03450687806015388,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.1857602704028875
+          },
+          {
+            "dimension": "product_category",
+            "segment": "electronics",
+            "contribution": -0.00042149311051606846,
+            "mix_effect": -9.189521994256812e-05,
+            "rate_effect": -0.00032959789057350036,
+            "before": 0.013513513513513514,
+            "after": 0.0,
+            "weight_before": 0.03450687806015388,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.1857602704028875
+          },
+          {
+            "dimension": "product_category",
+            "segment": "baby",
+            "contribution": -0.0002591710463812928,
+            "mix_effect": 1.781095770221332e-05,
+            "rate_effect": -0.0002769820040835061,
+            "before": 0.007462686567164179,
+            "after": 0.0,
+            "weight_before": 0.031242713919328514,
+            "relative_change": -1.0,
+            "diagnostic_score": 0.17675608594707146
+          }
+        ],
+        "shapley": null,
+        "simpson": {
+          "is_paradox": false,
+          "aggregate_before": 0.004429937048262999,
+          "aggregate_after": 0.027571580063626724,
+          "aggregate_change": 0.023141643015363724,
+          "relevant_segments": 4,
+          "opposite_segments": 3,
+          "opposite_weight_share": 0.3607755880483154,
+          "warning": "Aggregate and weighted segment directions agree."
+        },
+        "significance": {
+          "p_after": 0.027571580063626724,
+          "p_before": 0.004429937048262999,
+          "difference": 0.023141643015363724,
+          "z_stat": 4.228773428465233,
+          "p_value": 2.3496882716410786e-05,
+          "ci_low": 0.011960370359155703,
+          "ci_high": 0.034322915671571745,
+          "significant": true,
+          "numerator": "cancelled",
+          "denominator": "orders",
+          "successes_after": 26.0,
+          "n_after": 943.0,
+          "successes_before": 4.75,
+          "n_before": 1072.25,
+          "sample_size_warning": false,
+          "test": "two_proportion_z"
+        },
+        "drilldown": {
+          "path": [],
+          "explained_share": 0.0,
+          "stopped_reason": "ratio_kpi"
+        },
+        "drill_path": "No diagnostic path could be built.",
+        "narrative": "Cancellation Rate increased by 522.4% in 2018-06-01 to 2018-06-05 compared with weekday baseline 2018-05-04 to 2018-05-31. The largest contribution came from SP in Customer State, accounting for 103% of the total change. The finding is statistically supported."
+      },
+      "top1": true,
+      "top3": true,
+      "detected": true,
+      "direction_correct": true
+    }
+  ],
+  "controls": [
+    {
+      "window": "2017-09-05 to 2017-09-11",
+      "pct_change": -0.0337127201172027,
+      "significant": false,
+      "flagged": false
+    },
+    {
+      "window": "2017-10-10 to 2017-10-16",
+      "pct_change": 0.06622963511861947,
+      "significant": false,
+      "flagged": false
+    },
+    {
+      "window": "2018-01-10 to 2018-01-16",
+      "pct_change": 0.6613933379968386,
+      "significant": true,
+      "flagged": true
+    },
+    {
+      "window": "2018-07-17 to 2018-07-23",
+      "pct_change": 0.3318364254034707,
+      "significant": true,
+      "flagged": true
+    }
+  ],
+  "summary": {
+    "top1_accuracy": 0.5555555555555556,
+    "top3_accuracy": 0.6666666666666666,
+    "detection_rate": 0.3333333333333333,
+    "precision": 0.6,
+    "recall": 0.3333333333333333,
+    "false_positive_rate": 0.5,
+    "control_windows": 4,
+    "flagged_controls": 2,
+    "by_severity": {
+      "10%": {
+        "top1_accuracy": 0.3333333333333333,
+        "top3_accuracy": 0.6666666666666666,
+        "detection_rate": 0.0
+      },
+      "20%": {
+        "top1_accuracy": 0.6666666666666666,
+        "top3_accuracy": 0.6666666666666666,
+        "detection_rate": 0.3333333333333333
+      },
+      "40%": {
+        "top1_accuracy": 0.6666666666666666,
+        "top3_accuracy": 0.6666666666666666,
+        "detection_rate": 0.6666666666666666
+      }
+    }
+  }
+}

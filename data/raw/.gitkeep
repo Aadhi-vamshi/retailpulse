@@ -1,0 +1,4 @@
+# Place the nine raw Olist CSVs in this directory.
+
+# They are intentionally git-ignored because the raw dataset is ~120 MB and is
+# redistributed under its original Kaggle terms. See README.md for the file list.
