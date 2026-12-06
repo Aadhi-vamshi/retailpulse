@@ -138,6 +138,66 @@ def bootstrap_ci_paired_diff(
     }
 
 
+def bootstrap_ci_paired_ratio(
+    after_numerator: np.ndarray | pd.Series,
+    after_denominator: np.ndarray | pd.Series,
+    before_numerator: np.ndarray | pd.Series,
+    before_denominator: np.ndarray | pd.Series,
+    *,
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> dict[str, float | bool | int]:
+    """Paired day-level bootstrap for a ratio of pooled additive components.
+
+    Each resampled day contributes its numerator and denominator together. This
+    preserves the aggregate ratio definition and the matched-day dependence.
+    """
+    arrays = [
+        np.asarray(values, dtype="float64")
+        for values in (
+            after_numerator,
+            after_denominator,
+            before_numerator,
+            before_denominator,
+        )
+    ]
+    if len({array.size for array in arrays}) != 1:
+        raise ValueError("Paired ratio bootstrap requires arrays of equal length.")
+    valid = np.logical_and.reduce([np.isfinite(array) for array in arrays])
+    valid &= (arrays[1] > 0) & (arrays[3] > 0)
+    after_num, after_den, before_num, before_den = [
+        array[valid] for array in arrays
+    ]
+    if after_num.size == 0:
+        return {
+            "difference": float("nan"),
+            "ci_low": float("nan"),
+            "ci_high": float("nan"),
+            "significant": False,
+            "n_pairs": 0,
+        }
+    difference = (
+        float(after_num.sum() / after_den.sum())
+        - float(before_num.sum() / before_den.sum())
+    )
+    rng = np.random.default_rng(seed)
+    estimates = np.empty(n_boot, dtype="float64")
+    for index in range(n_boot):
+        sample = rng.integers(0, after_num.size, size=after_num.size)
+        after_rate = after_num[sample].sum() / after_den[sample].sum()
+        before_rate = before_num[sample].sum() / before_den[sample].sum()
+        estimates[index] = after_rate - before_rate
+    low, high = np.percentile(estimates, [100 * alpha / 2, 100 * (1 - alpha / 2)])
+    return {
+        "difference": difference,
+        "ci_low": float(low),
+        "ci_high": float(high),
+        "significant": bool(low > 0 or high < 0),
+        "n_pairs": int(after_num.size),
+    }
+
+
 def permutation_test_mean_diff(
     after_values: np.ndarray | pd.Series,
     before_values: np.ndarray | pd.Series,
