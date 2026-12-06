@@ -34,7 +34,7 @@ from retailpulse.incidents import (
 from retailpulse.narrative import generate_narrative
 from retailpulse.ranking import rank_candidates
 from retailpulse.shapley import shapley_attribution
-from retailpulse.significance import bootstrap_ci_diff, summarize_ratio_test
+from retailpulse.significance import bootstrap_ci_diff, bootstrap_ci_paired_diff
 from retailpulse.simpson import detect_simpson
 
 ADDITIVE_KPIS = {"revenue", "orders", "items"}
@@ -192,23 +192,15 @@ def diagnose(
             denominator=denominator,
         )
         shapley = None
-        if kpi == "cancellation_rate":
-            significance = summarize_ratio_test(after, before, numerator, denominator)
-            significance["test"] = "two_proportion_z"
-        else:
-            significance = bootstrap_ci_diff(
-                _daily_ratio(after, numerator, denominator),
-                _daily_ratio(before, numerator, denominator),
-                n_boot=1500,
-            )
-            significance["test"] = "bootstrap_ci_daily_ratio"
-            significance["sample_size_warning"] = bool(
-                min(
-                    len(_daily_ratio(after, numerator, denominator)),
-                    len(_daily_ratio(before, numerator, denominator)),
-                )
-                < 14
-            )
+        after_daily_ratio = _daily_ratio(after, numerator, denominator)
+        before_daily_ratio = _daily_ratio(before, numerator, denominator)
+        significance = bootstrap_ci_paired_diff(
+            after_daily_ratio,
+            before_daily_ratio,
+            n_boot=1500,
+        )
+        significance["test"] = "bootstrap_ci_paired_daily_ratio"
+        significance["sample_size_warning"] = bool(len(after_daily_ratio) < 14)
         drill = {"path": [], "explained_share": 0.0, "stopped_reason": "ratio_kpi"}
         simpson = detect_simpson(before, after, "customer_state", numerator, denominator)
         simpson = {key: value for key, value in simpson.items() if key != "segments"}
