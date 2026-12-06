@@ -145,6 +145,9 @@ KPI_DEFINITIONS: Final[list[dict[str, str]]] = [
         "numerator": "Revenue",
         "denominator": "n/a",
         "grain": "Customer unique id",
-        "inclusion": "New = valid order on the customer's first valid purchase date; invalid orders are not applicable.",
+        "inclusion": (
+            "New = valid order on the customer's first valid purchase date; "
+            "invalid orders are not applicable."
+        ),
     },
 ]
