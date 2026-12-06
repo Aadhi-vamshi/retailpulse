@@ -18,9 +18,9 @@ The overview opens on observed marketplace data. Its date-range control filters 
 
 ---
 
-## Verified snapshot (real Olist data)
+## Committed data snapshot (real Olist data)
 
-All figures below were produced by the committed pipeline and reconcile against the source CSVs. The analysis window is **2017-01-05 to 2018-08-31** (604 days).
+The figures below are the committed real-data artifact snapshot for **2017-01-05 to 2018-08-31** (604 days). The source-data quality and revenue reconciliation checks were recorded by the pipeline. The diagnostic ranking and inference code has since been revised; the raw Olist CSVs are not present in GitHub Actions, so the full data pipeline and incident benchmark have **not yet been regenerated against these latest code changes**. Treat the figures as the last committed dataset run, not as fresh output from the latest commit.
 
 | Metric | Verified value |
 |---|---:|
@@ -190,7 +190,7 @@ Each is run at **10%, 20% and 40%** severity. The expected frame is weekday-matc
 | Logistics failure | 20% | 57 | **Yes** | **Yes** | **Yes** | Yes |
 | Logistics failure | 40% | 57 | **Yes** | **Yes** | **Yes** | Yes |
 
-**Aggregate:** top-1 **55.6%**, top-3 **66.7%**, detection **33.3%**, precision **0.60**, recall **0.333**, false-positive rate **50%** (2 of 4 clean control windows flagged).
+**Last committed benchmark snapshot:** top-1 **55.6%**, top-3 **66.7%**, detection **33.3%**, precision **0.60**, recall **0.333**, false-positive rate **50%** (2 of 4 clean control windows flagged). These are historical artifact values; rerun `python -m retailpulse.pipeline` with the nine raw CSVs to refresh them after the latest diagnostic changes.
 
 These numbers are deliberately reported without polish:
 
@@ -382,17 +382,17 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 
 ## Verification status: verified vs simulated
 
-**Verified from real Olist data**
+**Previously verified from the committed real-data pipeline run (not regenerated on the latest commit)**
 
 - Row counts, schema validation, duplicate/null/orphan checks.
 - Revenue and order-count reconciliation between `order_fact` and the cube.
 - All KPI values in the snapshot table.
 - Anomaly counts and severities.
 - Shapley efficiency and decomposition identities (unit-tested).
-- The test suite and Ruff result reported by the linked GitHub Actions run.
-- Screenshots in `docs/screenshots/` were captured from the running app.
-- Docker image build, container health check, and in-container page render.
-- GitHub Actions CI: both the lint/test job and the Docker build + health smoke-test job passed.
+- The test suite and Ruff result reported by GitHub Actions for the current source branch.
+- Screenshots in `docs/screenshots/` are committed visual references captured from the running app; they have not been recaptured after the latest customer-definition text correction.
+- Docker image build and container health check are covered by CI; the latest successful CI run verifies the image starts and answers the Streamlit health endpoint. It does not verify a full interactive page render.
+- GitHub Actions CI: see the latest run linked from the badge; this validates lint, byte-compilation, tests, image build, and health smoke test, not a fresh Olist pipeline run.
 
 **Simulated (clearly labelled in the app and artifacts)**
 
@@ -402,6 +402,8 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 
 **Not verified in this environment**
 
+- A fresh end-to-end Olist ingestion, cube build, anomaly calculation, and incident benchmark after the latest diagnostic changes (the raw CSVs are not committed).
+- Recaptured dashboard screenshots and regenerated executive PDF after the latest definition changes.
 - Streamlit Community Cloud deployment (interactive OAuth/account access unavailable). The repository is deployment-ready, but no public Cloud URL was created.
 
 No test, download, push, deployment or benchmark result in this README is fabricated. Where a step could not be completed, it is stated as such.
