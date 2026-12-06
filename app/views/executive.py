@@ -208,7 +208,7 @@ def render(cube: pd.DataFrame, daily: pd.DataFrame, anomalies: pd.DataFrame) -> 
         st.plotly_chart(style_figure(bar, height=320), width="stretch")
 
     with right:
-        section("New vs returning revenue", "Customer type is assigned by first purchase date.")
+        section("New vs returning revenue", "Customer type is assigned by first valid purchase date.")
         customer = cube.copy()
         customer["date"] = pd.to_datetime(customer["date"])
         customer = customer[
