@@ -5,7 +5,7 @@
 RetailPulse answers the question most dashboards stop short of: *a KPI moved — why, where, and is the movement real?* It combines a DuckDB/SQL warehouse, a same-weekday anomaly baseline, additive and mix/rate decomposition, exact Shapley attribution, statistical significance testing with Benjamini–Hochberg correction, Simpson's-paradox detection, drill-down, and a deterministic narrative layer in a four-page Streamlit application.
 
 ![CI](https://github.com/Aadhi-vamshi/retailpulse/actions/workflows/ci.yml/badge.svg)
-![Python](https://img.shields.io/badge/python-3.11%2B-3776AB)
+![Python](https://img.shields.io/badge/python-3.12%2B-3776AB)
 ![DuckDB](https://img.shields.io/badge/duckdb-2.0-FFF000)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.68-FF4B4B)
 ![License](https://img.shields.io/badge/license-MIT-0F766E)
@@ -253,6 +253,8 @@ retailpulse/
 
 ### 1. Environment
 
+Requires **Python 3.12+** (tested on 3.13.15; the Docker image uses 3.13).
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -334,7 +336,7 @@ docker compose up --build
 
 The container exposes a `HEALTHCHECK` against `/_stcore/health`. CI builds the image and runs the same health smoke test.
 
-> **Local verification note:** this build environment has the Docker CLI but no running daemon and no Docker Desktop, so the image was **not** built locally. The CI workflow is configured to build and smoke-test it on GitHub-hosted runners. See *Verification status* below.
+**Verified locally:** the image builds on `python:3.13-slim` (1.28 GB), reports `(healthy)` on `docker ps`, returns `ok` from `/_stcore/health`, and renders the full Executive Overview with the committed artifacts. The earlier Python 3.11 base was rejected by `numpy==2.5.5` / `scipy==1.18.1` (both require Python ≥ 3.12); the image, CI and `requires-python` were corrected to match.
 
 ---
 
@@ -357,7 +359,7 @@ The container exposes a `HEALTHCHECK` against `/_stcore/health`. CI builds the i
 | Byte-compile | `python -m compileall -q src app docs` | **passed** |
 | Data quality | pipeline output | **all checks true** |
 | Revenue reconciliation | pipeline output | **difference 4 × 10⁻⁶ BRL** |
-| Docker image | `docker build` | **not run locally (no daemon)**; CI configured |
+| Docker image | `docker build` + health check | **built, healthy, rendered** (1.28 GB) |
 | Cloud deploy | Streamlit Cloud | **not created (auth required)** |
 
 The test suite covers baseline construction, additive/mix-rate decomposition, Shapley efficiency and empty-dimension handling, significance and BH correction, Simpson detection, incident injection determinism, ranking, drill-down, narrative determinism, benchmark scoring, and the autopsy engine.
@@ -375,6 +377,7 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 - Shapley efficiency and decomposition identities (unit-tested).
 - The 68-test suite and Ruff result.
 - Screenshots in `docs/screenshots/` were captured from the running app.
+- Docker image build, container health check, and in-container page render.
 
 **Simulated (clearly labelled in the app and artifacts)**
 
@@ -384,9 +387,8 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 
 **Not verified in this environment**
 
-- Docker build/runtime (daemon unavailable).
 - Streamlit Community Cloud deployment (interactive auth unavailable).
-- GitHub Actions execution (pending the first push; the workflow is committed but its run is not yet observed).
+- GitHub Actions execution (the workflow has been pushed; its first run is still queued at the time of writing).
 
 No test, download, push, deployment or benchmark result in this README is fabricated. Where a step could not be completed, it is stated as such.
 

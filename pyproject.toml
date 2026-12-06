@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "retailpulse"
 version = "1.0.0"
 description = "Enterprise retail intelligence and KPI root-cause analytics platform"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "RetailPulse Analytics" }]
