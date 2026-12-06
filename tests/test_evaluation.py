@@ -49,7 +49,7 @@ def test_ratio_incident_runs_through_mix_rate_path(incident_fact_frame):
 def test_cancellation_incident_uses_paired_daily_inference(incident_fact_frame):
     result = evaluate_run(incident_fact_frame, INCIDENTS[2], 0.40)
     significance = result["diagnosis"]["significance"]
-    assert significance["test"] == "bootstrap_ci_paired_daily_ratio"
+    assert significance["test"] == "bootstrap_ci_paired_ratio_of_sums"
     assert significance["n_pairs"] > 0
 
 
