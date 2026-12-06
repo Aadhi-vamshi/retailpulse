@@ -39,11 +39,15 @@ def test_ratio_incident_runs_through_mix_rate_path(incident_fact_frame):
     diagnosis = result["diagnosis"]
     assert diagnosis["shapley"] is None
     assert diagnosis["candidates"]
-    assert diagnosis["significance"]["test"] in {
-        "bootstrap_ci_daily_ratio",
-        "two_proportion_z",
-    }
+    assert diagnosis["significance"]["test"] == "bootstrap_ci_paired_ratio_of_sums"
     assert result["ground_truth"]["causes"][0]["dimension"] == "product_category"
+
+
+def test_cancellation_incident_uses_paired_daily_inference(incident_fact_frame):
+    result = evaluate_run(incident_fact_frame, INCIDENTS[2], 0.40)
+    significance = result["diagnosis"]["significance"]
+    assert significance["test"] == "bootstrap_ci_paired_ratio_of_sums"
+    assert significance["n_pairs"] > 0
 
 
 def test_invalid_kpi_raises(incident_fact_frame):

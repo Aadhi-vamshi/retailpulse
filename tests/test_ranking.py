@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from retailpulse.ranking import rank_candidates
 
@@ -58,9 +59,27 @@ def test_ratio_ranking_uses_mix_and_rate_effects():
         assert item["contribution"] == item["mix_effect"] + item["rate_effect"]
 
 
-def test_ratio_ranking_requires_columns():
-    import pytest
+def test_ratio_ranking_detects_mix_only_change_when_segment_rates_are_stable():
+    before = _ratio_frame({"A": (10.0, 100.0), "B": (90.0, 100.0)})
+    # Segment rates remain 10% and 90%; only the denominator mix changes.
+    after = _ratio_frame({"A": (5.0, 50.0), "B": (135.0, 150.0)})
+    ranked = rank_candidates(
+        before,
+        after,
+        "average_order_value",
+        ["segment"],
+        additive=False,
+        numerator="numerator",
+        denominator="denominator",
+    )
+    assert ranked
+    assert all(item["relative_change"] == 0.0 for item in ranked)
+    assert all(item["diagnostic_score"] > 0.0 for item in ranked)
+    assert any(abs(item["mix_effect"]) > 0.0 for item in ranked)
+    assert sum(item["contribution"] for item in ranked) == pytest.approx(0.20)
 
+
+def test_ratio_ranking_requires_columns():
     with pytest.raises(ValueError):
         rank_candidates(
             _frame({"A": 1.0}),

@@ -2,7 +2,7 @@
 
 **Enterprise retail intelligence and KPI root-cause analytics on the Olist Brazilian e-commerce dataset.**
 
-RetailPulse answers the question most dashboards stop short of: *a KPI moved — why, where, and is the movement real?* It combines a DuckDB/SQL warehouse, a same-weekday anomaly baseline, additive and mix/rate decomposition, exact Shapley attribution, statistical significance testing with Benjamini–Hochberg correction, Simpson's-paradox detection, drill-down, and a deterministic narrative layer in a four-page Streamlit application.
+RetailPulse is a four-page analytics workbench for the Olist Brazilian e-commerce dataset. It moves beyond KPI monitoring to investigate *what changed, which segments contributed, and whether the movement is statistically supported*. The stack combines DuckDB and SQL modelling, same-weekday anomaly screening, additive and mix/rate decomposition, Shapley attribution for additive KPIs, paired day-level bootstrap inference for ratio KPIs, Simpson's-paradox checks, ranked drill-down, and deterministic explanations.
 
 ![CI](https://github.com/Aadhi-vamshi/retailpulse/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.12%2B-3776AB)
@@ -10,13 +10,17 @@ RetailPulse answers the question most dashboards stop short of: *a KPI moved —
 ![Streamlit](https://img.shields.io/badge/streamlit-1.68-FF4B4B)
 ![License](https://img.shields.io/badge/license-MIT-0F766E)
 
-![Executive Overview](docs/screenshots/executive.png)
+### Executive Overview
+
+The overview opens on observed marketplace data. Its date-range control filters the six headline KPIs, revenue trend, monthly revenue, new-versus-returning revenue, anomaly table, and business summary. The screenshot shows one selected window (4 May–31 August 2018); the full dataset spans January 2017–August 2018.
+
+![RetailPulse Executive Overview dashboard](docs/screenshots/executive.png)
 
 ---
 
-## Verified snapshot (real Olist data)
+## Committed data snapshot (real Olist data)
 
-All figures below were produced by the committed pipeline and reconcile against the source CSVs. The analysis window is **2017-01-05 to 2018-08-31** (604 days).
+The figures below are the committed real-data artifact snapshot for **2017-01-05 to 2018-08-31** (604 days). The source-data quality and revenue reconciliation checks were recorded by the pipeline. The diagnostic ranking and inference code has since been revised; the raw Olist CSVs are not present in GitHub Actions, so the full data pipeline and incident benchmark have **not yet been regenerated against these latest code changes**. Treat the figures as the last committed dataset run, not as fresh output from the latest commit.
 
 | Metric | Verified value |
 |---|---:|
@@ -71,7 +75,7 @@ Parquet artifacts + JSON reports ──► Streamlit app (4 pages)
 
 ![KPI tree](docs/kpi_tree.png)
 
-Revenue is modelled as `Orders × Items per Order × Average Item Price`; ratio KPIs are explicit numerator/denominator pairs. Every order is assigned **one primary category, one primary payment type and one primary seller** (largest revenue contribution, deterministic tie-break) so the cube remains additive and reconciles exactly.
+Revenue is merchandise value (`SUM(order_items.price)`, freight excluded). Its factorisation is `Valid Orders × Items per Valid Order × Average Item Price`; the item-per-order denominator is valid orders, while the Executive Overview's Orders card intentionally counts all statuses. Ratio KPIs are rebuilt from additive numerator/denominator totals. Each order is assigned one primary category, payment type, and seller (largest revenue contribution, deterministic tie-break) to prevent join fan-out and keep the cube additive.
 
 ---
 
@@ -80,21 +84,27 @@ Revenue is modelled as `Orders × Items per Order × Average Item Price`; ratio 
 | Page | What it does |
 |---|---|
 | **Executive Overview** | KPI cards with period-over-period deltas, daily trend, anomaly timeline, and a narrative summary. |
-| **Metric Autopsy** | Pick a KPI and two windows; get contribution decomposition, mix vs rate effects, Shapley attribution, significance, Simpson flags, drill-down and an auto-written explanation. |
+| **Metric Autopsy** | Compare before/after windows for a selected KPI. Additive KPIs show a reconciled waterfall and Shapley attribution; ratio KPIs show mix/rate contributions. Both expose ranked segments, statistical support, Simpson checks where applicable, and a deterministic explanation. |
 | **Incident Benchmark** | Nine seeded incident runs across three severities, scored for detection, top-1 and top-3 root-cause accuracy, plus four clean control windows. |
 | **Methodology** | Formulas, assumptions, inclusion rules, and limitations. |
 
 ### Metric Autopsy
 
-![Metric Autopsy](docs/screenshots/autopsy.png)
+Choose a KPI, before/after date ranges, and the segment dimensions to inspect. The page reports the two totals, absolute and percentage change, statistical support, a ranked explanation, and a contribution waterfall for additive measures. The screenshot illustrates a revenue decline where the largest listed contribution is the boleto payment type; the page also makes clear when the change is not statistically supported.
+
+![RetailPulse Metric Autopsy dashboard](docs/screenshots/autopsy.png)
 
 ### Incident Benchmark
 
-![Incident Benchmark](docs/screenshots/benchmark.png)
+The benchmark page is deliberately separated from observed reporting. Select one of three seeded synthetic incidents and a severity, inspect the known ground truth, then compare it with the engine's detection and ranked candidates. Summary cards show top-1, top-3, detection, and control-window false-positive rates.
+
+![RetailPulse Incident Benchmark dashboard](docs/screenshots/benchmark.png)
 
 ### Methodology
 
-![Methodology](docs/screenshots/methodology.png)
+The methodology view documents the source and grain, KPI formulas and inclusion rules, baseline and anomaly logic, decomposition, attribution, statistical validation, simulated incidents, and known assumptions. Its KPI table is generated from the same central definitions used by the application.
+
+![RetailPulse Methodology dashboard](docs/screenshots/methodology.png)
 
 ---
 
@@ -133,18 +143,19 @@ All **16 coalitions** are evaluated through all **24 permutations**, yielding ex
 
 ### 4. Significance and multiple testing
 
-- Two-proportion z-test for cancellation rates.
-- Bootstrap confidence intervals for daily means and ratios.
-- Permutation tests where distributional assumptions are weak.
-- **Benjamini–Hochberg** correction across the candidate set.
-- Small-sample warnings are surfaced in the UI rather than hidden.
+- Additive KPI comparisons use a percentile bootstrap over daily totals.
+- Ratio KPI comparisons use a paired, day-level percentile bootstrap. Each matched date contributes its numerator and denominator together, preserving the ratio-of-sums definition and the weekday alignment of the expected baseline.
+- The two-proportion z-test and permutation-test utilities remain available for independent binomial and mean-comparison use cases; the diagnostic path uses the paired ratio bootstrap for ratio KPIs.
+- Small-sample warnings are surfaced in the UI rather than hidden. The interval is conditional on the constructed weekday baseline; it does not fully propagate uncertainty from estimating that baseline.
 
 ### 5. Simpson's paradox and drill-down
 
 Segment-level direction is compared with the aggregate direction. When a segment improves while the total worsens (or vice versa), the app flags a Simpson reversal and shows the weighted contribution that explains it. Drill-down ranks candidates by a specificity-weighted score:
 
 ```
-score = |relative change| × sqrt(baseline weight),  minimum weight 0.01
+additive: |segment relative change| × sqrt(before weight)
+ratio: |segment contribution / aggregate baseline rate| × sqrt(max(before weight, after weight))
+minimum weight = 0.01
 ```
 
 This stops tiny segments with noisy percentage swings from dominating the diagnosis.
@@ -179,7 +190,7 @@ Each is run at **10%, 20% and 40%** severity. The expected frame is weekday-matc
 | Logistics failure | 20% | 57 | **Yes** | **Yes** | **Yes** | Yes |
 | Logistics failure | 40% | 57 | **Yes** | **Yes** | **Yes** | Yes |
 
-**Aggregate:** top-1 **55.6%**, top-3 **66.7%**, detection **33.3%**, precision **0.60**, recall **0.333**, false-positive rate **50%** (2 of 4 clean control windows flagged).
+**Last committed benchmark snapshot:** top-1 **55.6%**, top-3 **66.7%**, detection **33.3%**, precision **0.60**, recall **0.333**, false-positive rate **50%** (2 of 4 clean control windows flagged). These are historical artifact values; rerun `python -m retailpulse.pipeline` with the nine raw CSVs to refresh them after the latest diagnostic changes.
 
 These numbers are deliberately reported without polish:
 
@@ -235,7 +246,7 @@ retailpulse/
 │   ├── 01_staging.sql
 │   ├── 02_daily_segment_cube.sql
 │   └── 03_kpi_tree.sql
-├── tests/                        # 68 pytest tests
+├── tests/                        # pytest regression and integration tests
 ├── docs/                         # architecture, KPI tree, PDF, screenshots
 ├── data/
 │   ├── raw/                      # git-ignored Olist CSVs
@@ -356,13 +367,13 @@ The container exposes a `HEALTHCHECK` against `/_stcore/health`. CI builds the i
 
 | Gate | Command | Status |
 |---|---|---|
-| Unit tests | `python -m pytest -q` | **68 passed** |
-| Lint | `ruff check src app tests` | **All checks passed** |
+| Unit tests | `python -m pytest -q` | Run in GitHub Actions; see the latest CI run |
+| Lint | `ruff check src app tests` | Run in GitHub Actions; see the latest CI run |
 | Byte-compile | `python -m compileall -q src app docs` | **passed** |
 | Data quality | pipeline output | **all checks true** |
 | Revenue reconciliation | pipeline output | **difference 4 × 10⁻⁶ BRL** |
 | Docker image | `docker build` + health check | **built, healthy, rendered** (1.28 GB) |
-| CI (lint, tests, Docker) | GitHub Actions | **passing** (run `47611431441`) |
+| CI (lint, tests, Docker) | GitHub Actions | The latest commit's run is authoritative; the original `main` run passed, and this improvement branch is being revalidated |
 | Cloud deploy | Streamlit Cloud | **not created (auth required)** |
 
 The test suite covers baseline construction, additive/mix-rate decomposition, Shapley efficiency and empty-dimension handling, significance and BH correction, Simpson detection, incident injection determinism, ranking, drill-down, narrative determinism, benchmark scoring, and the autopsy engine.
@@ -371,17 +382,17 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 
 ## Verification status: verified vs simulated
 
-**Verified from real Olist data**
+**Previously verified from the committed real-data pipeline run (not regenerated on the latest commit)**
 
 - Row counts, schema validation, duplicate/null/orphan checks.
 - Revenue and order-count reconciliation between `order_fact` and the cube.
 - All KPI values in the snapshot table.
 - Anomaly counts and severities.
 - Shapley efficiency and decomposition identities (unit-tested).
-- The 68-test suite and Ruff result.
-- Screenshots in `docs/screenshots/` were captured from the running app.
-- Docker image build, container health check, and in-container page render.
-- GitHub Actions CI: both the lint/test job and the Docker build + health smoke-test job passed.
+- The test suite and Ruff result reported by GitHub Actions for the current source branch.
+- Screenshots in `docs/screenshots/` are committed visual references captured from the running app; they have not been recaptured after the latest customer-definition text correction.
+- Docker image build and container health check are covered by CI; the latest successful CI run verifies the image starts and answers the Streamlit health endpoint. It does not verify a full interactive page render.
+- GitHub Actions CI: see the latest run linked from the badge; this validates lint, byte-compilation, tests, image build, and health smoke test, not a fresh Olist pipeline run.
 
 **Simulated (clearly labelled in the app and artifacts)**
 
@@ -391,6 +402,8 @@ The test suite covers baseline construction, additive/mix-rate decomposition, Sh
 
 **Not verified in this environment**
 
+- A fresh end-to-end Olist ingestion, cube build, anomaly calculation, and incident benchmark after the latest diagnostic changes (the raw CSVs are not committed).
+- Recaptured dashboard screenshots and regenerated executive PDF after the latest definition changes.
 - Streamlit Community Cloud deployment (interactive OAuth/account access unavailable). The repository is deployment-ready, but no public Cloud URL was created.
 
 No test, download, push, deployment or benchmark result in this README is fabricated. Where a step could not be completed, it is stated as such.
@@ -401,7 +414,7 @@ No test, download, push, deployment or benchmark result in this README is fabric
 
 - **Short windows limit power.** Seven-day incident windows and a four-observation baseline make 10% effects hard to distinguish from noise after multiple-testing correction.
 - **Primary-dimension attribution is a modelling choice.** Assigning each order to its largest-revenue category/payment/seller keeps the cube additive but can hide secondary effects within multi-category orders.
-- **Mix effects are centred on the aggregate baseline rate.** This is a readable approximation, not a full structural decomposition.
+- **Ratio bootstrap uncertainty is conditional on the weekday-matched expected frame.** It resamples aligned daily numerator/denominator pairs but does not re-estimate the four-week baseline inside each bootstrap replicate.
 - **Review data has reused `review_id`s.** The cube keeps the latest review per order; 789 reused IDs were observed in the raw data.
 - **No causal claims.** The platform finds associations, decompositions and statistically screened movements. It does not identify causal effects without an experiment or a stronger design.
 - **The benchmark is small.** Nine runs and four controls are enough to expose failure modes, not enough to estimate production accuracy.

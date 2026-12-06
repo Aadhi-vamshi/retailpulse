@@ -29,7 +29,8 @@ def render() -> None:
   item/payment join fan-out from inflating revenue.
 - **Cube grain:** Date x Customer State x Product Category x Payment Type x Customer Type.
 - **Revenue:** merchandise value from order items, excluding freight. Cancelled and
-  unavailable orders contribute zero revenue but remain in the order denominator.
+  unavailable orders contribute zero revenue; they remain in the all-status order count,
+  while revenue per order uses valid orders only.
 """
     )
 

@@ -34,7 +34,7 @@ from retailpulse.incidents import (
 from retailpulse.narrative import generate_narrative
 from retailpulse.ranking import rank_candidates
 from retailpulse.shapley import shapley_attribution
-from retailpulse.significance import bootstrap_ci_diff, summarize_ratio_test
+from retailpulse.significance import bootstrap_ci_diff, bootstrap_ci_paired_ratio
 from retailpulse.simpson import detect_simpson
 
 ADDITIVE_KPIS = {"revenue", "orders", "items"}
@@ -119,6 +119,31 @@ def _daily_ratio(frame: pd.DataFrame, numerator: str, denominator: str) -> np.nd
     return ratio.dropna().to_numpy(dtype="float64")
 
 
+def _paired_daily_components(
+    after: pd.DataFrame,
+    before: pd.DataFrame,
+    numerator: str,
+    denominator: str,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Align numerator/denominator totals by date before paired resampling."""
+    columns = [numerator, denominator]
+    after_daily = (
+        after.groupby(after["purchase_date"].dt.normalize())[columns]
+        .sum()
+        .rename(columns={numerator: "after_num", denominator: "after_den"})
+    )
+    before_daily = (
+        before.groupby(before["purchase_date"].dt.normalize())[columns]
+        .sum()
+        .rename(columns={numerator: "before_num", denominator: "before_den"})
+    )
+    aligned = after_daily.join(before_daily, how="inner")
+    return tuple(
+        aligned[column].to_numpy(dtype="float64")
+        for column in ("after_num", "after_den", "before_num", "before_den")
+    )
+
+
 def _matches(candidate: dict[str, object], causes: list[dict[str, object]]) -> bool:
     for cause in causes:
         if candidate["dimension"] != cause["dimension"]:
@@ -192,23 +217,15 @@ def diagnose(
             denominator=denominator,
         )
         shapley = None
-        if kpi == "cancellation_rate":
-            significance = summarize_ratio_test(after, before, numerator, denominator)
-            significance["test"] = "two_proportion_z"
-        else:
-            significance = bootstrap_ci_diff(
-                _daily_ratio(after, numerator, denominator),
-                _daily_ratio(before, numerator, denominator),
-                n_boot=1500,
-            )
-            significance["test"] = "bootstrap_ci_daily_ratio"
-            significance["sample_size_warning"] = bool(
-                min(
-                    len(_daily_ratio(after, numerator, denominator)),
-                    len(_daily_ratio(before, numerator, denominator)),
-                )
-                < 14
-            )
+        paired_components = _paired_daily_components(
+            after, before, numerator, denominator
+        )
+        significance = bootstrap_ci_paired_ratio(
+            *paired_components,
+            n_boot=1500,
+        )
+        significance["test"] = "bootstrap_ci_paired_ratio_of_sums"
+        significance["sample_size_warning"] = bool(significance["n_pairs"] < 14)
         drill = {"path": [], "explained_share": 0.0, "stopped_reason": "ratio_kpi"}
         simpson = detect_simpson(before, after, "customer_state", numerator, denominator)
         simpson = {key: value for key, value in simpson.items() if key != "segments"}
