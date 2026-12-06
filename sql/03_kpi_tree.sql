@@ -2,8 +2,8 @@
 -- 03_kpi_tree.sql
 -- KPI tree and daily aggregates.
 --
--- Revenue = Orders x Items per Order x Average Item Price
---         = Orders x (Items / Orders) x (Revenue / Items)
+-- Revenue = Valid Orders x Items per Valid Order x Average Item Price
+--         = Valid Orders x (Items / Valid Orders) x (Revenue / Items)
 --
 -- All ratio measures are rebuilt from additive bases, never averaged.
 -- ============================================================================
