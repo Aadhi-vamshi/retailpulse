@@ -77,7 +77,7 @@ KPI_LABELS: Final[dict[str, str]] = {
 KPI_DEFINITIONS: Final[list[dict[str, str]]] = [
     {
         "kpi": "Revenue",
-        "formula": "Orders x Items per Order x Average Item Price",
+        "formula": "Valid Orders x Items per Valid Order x Average Item Price",
         "numerator": "SUM(order_items.price)",
         "denominator": "n/a",
         "grain": "Order (non-cancelled, non-unavailable)",
@@ -145,6 +145,6 @@ KPI_DEFINITIONS: Final[list[dict[str, str]]] = [
         "numerator": "Revenue",
         "denominator": "n/a",
         "grain": "Customer unique id",
-        "inclusion": "New = order on the customer's first purchase date; otherwise returning.",
+        "inclusion": "New = valid order on the customer's first valid purchase date; invalid orders are not applicable.",
     },
 ]
