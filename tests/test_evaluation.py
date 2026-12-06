@@ -46,6 +46,13 @@ def test_ratio_incident_runs_through_mix_rate_path(incident_fact_frame):
     assert result["ground_truth"]["causes"][0]["dimension"] == "product_category"
 
 
+def test_cancellation_incident_uses_paired_daily_inference(incident_fact_frame):
+    result = evaluate_run(incident_fact_frame, INCIDENTS[2], 0.40)
+    significance = result["diagnosis"]["significance"]
+    assert significance["test"] == "bootstrap_ci_paired_daily_ratio"
+    assert significance["n_pairs"] > 0
+
+
 def test_invalid_kpi_raises(incident_fact_frame):
     from retailpulse.evaluation import diagnose
 
